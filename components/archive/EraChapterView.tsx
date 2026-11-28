@@ -414,7 +414,7 @@ export function EraChapterView({
             </span>
           </h2>
           <p className="text-xs text-slate-archival mt-1">
-            Structured archival comparison preserving official/legal records,
+                Structured archival comparison preserving official institutional records,
             independent evidence, and documented alternative accounts without
             partisan commentary.
           </p>
@@ -455,9 +455,9 @@ export function EraChapterView({
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
                   <div className="archive-surface p-4 rounded-sm space-y-1">
                     <h4 className="font-mono uppercase tracking-wider text-slate-archival font-semibold">
-                      Official or Legal Record
+                      Official &amp; Institutional Record
                     </h4>
-                    <p className="text-ink/90">{item.officialOrLegalRecord}</p>
+                    <p className="text-ink/90">{item.officialRecord}</p>
                   </div>
                   <div className="archive-surface p-4 rounded-sm space-y-1">
                     <h4 className="font-mono uppercase tracking-wider text-navy font-semibold">

@@ -56,7 +56,7 @@ export default function AdminWorkflowPage() {
     <div className="space-y-8">
       <header className="pb-4 border-b border-stone-warm/70 space-y-1">
         <p className="font-mono text-[11px] uppercase tracking-widest text-crimson-deep font-semibold">
-          Admin Group B · Publication Governance (Page 59)
+          Admin Group B · Publication Governance
         </p>
         <h1 className="font-serif text-2xl sm:text-3xl font-bold text-ink flex items-center gap-2">
           <GitBranch className="w-6 h-6 text-crimson-deep" aria-hidden="true" />

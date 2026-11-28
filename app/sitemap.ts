@@ -62,7 +62,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }));
 
   const projectRoutes: MetadataRoute.Sitemap = archiveRepository
-    .getProjects()
+    .getAllRoutableProjects()
     .map((prj) => ({
       url: `${baseUrl}/legacy/${prj.id}`,
       lastModified: now,

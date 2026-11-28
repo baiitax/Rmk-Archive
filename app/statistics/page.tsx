@@ -166,6 +166,59 @@ export default function StatisticsPage() {
         </section>
       </div>
 
+      {/* Canonical Register & Completeness Reconciliation */}
+      <section className="glass-panel rounded-sm p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-stone-warm/65">
+          <h2 className="font-serif text-xl font-bold text-ink">
+            Canonical Public Records Reconciliation ({stats.canonicalBreakdown.totalUniqueCanonicalRecords} Unique Records)
+          </h2>
+          <Link
+            href="/sectors#sector-reconciliation-heading"
+            className="font-mono text-xs text-crimson-deep hover:underline"
+          >
+            Full Sector Matrix
+          </Link>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3 text-xs">
+          {[
+            { label: "First Admin (1999–2003)", value: stats.canonicalBreakdown.byAdmin.ADMIN_A },
+            { label: "Second Admin (2011–2015)", value: stats.canonicalBreakdown.byAdmin.ADMIN_B },
+            { label: "Federal Defence (2003–2007)", value: stats.canonicalBreakdown.byAdmin.FEDERAL_MOD },
+            { label: "Individual Projects", value: stats.canonicalBreakdown.byRecordType.individualProjects },
+            { label: "Programmes", value: stats.canonicalBreakdown.byRecordType.programmes },
+            { label: "Policy & Institutional", value: stats.canonicalBreakdown.byRecordType.policyActivities },
+          ].map((item) => (
+            <div
+              key={item.label}
+              className="rounded-sm bg-gallery-white/80 border border-stone-warm/70 p-3 space-y-0.5"
+            >
+              <p className="font-serif text-2xl font-bold text-crimson-deep tabular-nums">
+                {item.value}
+              </p>
+              <p className="font-mono text-[10px] uppercase tracking-wider text-slate-archival">
+                {item.label}
+              </p>
+            </div>
+          ))}
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs pt-1">
+          {[
+            { label: "Complete (9/9 + Verified)", value: stats.canonicalBreakdown.byCompleteness.complete },
+            { label: "Partially Documented", value: stats.canonicalBreakdown.byCompleteness.partiallyDocumented },
+            { label: "Awaiting Verification", value: stats.canonicalBreakdown.byCompleteness.awaitingVerification },
+            { label: "Incomplete (Open Gaps)", value: stats.canonicalBreakdown.byCompleteness.incomplete },
+          ].map((item) => (
+            <div
+              key={item.label}
+              className="rounded-sm bg-ivory border border-stone-warm/70 p-3 flex items-center justify-between gap-2"
+            >
+              <span className="text-slate-archival font-medium">{item.label}</span>
+              <span className="font-mono font-bold text-ink tabular-nums">{item.value}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Geographic Coverage & Sector Distribution */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <section className="lg:col-span-5 glass-panel rounded-sm p-6 space-y-4">
@@ -211,7 +264,7 @@ export default function StatisticsPage() {
               href="/sectors"
               className="font-mono text-xs text-crimson-deep hover:underline"
             >
-              All 17 Sectors
+              All {stats.bySector.length} Active Sectors
             </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">

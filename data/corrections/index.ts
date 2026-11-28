@@ -78,9 +78,9 @@ export const ARCHIVE_CORRECTIONS: PublicCorrectionRecord[] = [
     id: "cor-2026-004",
     catalogId: "RMK-CNT-004-COR",
     title: "Lifecycle Separation Between Commissioning and Post-Tenure Operational Assessments",
-    relatedRecordCatalogId: "RMK-PRJ-2012-004",
+    relatedRecordCatalogId: "RMK-PRJ-2012-003",
     relatedRecordTitle: "26 Specialized Skills & Vocational Training Institutes",
-    relatedRecordHref: "/legacy/prj-specialized-institutes",
+    relatedRecordHref: "/legacy/prj-26-institutes",
     correctionType: "Lifecycle Separation",
     originalStatement:
       "Administrative handover summaries cite the establishment and commissioning of 26 specialized institutes without distinguishing subsequent multi-year operational status reported in independent field journalism.",

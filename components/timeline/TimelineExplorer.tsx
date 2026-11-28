@@ -230,7 +230,7 @@ export function TimelineExplorer({
         {/* Header */}
         <header className="pb-6 border-b border-stone-warm/70 mb-8">
           <p className="font-mono text-[11px] uppercase tracking-widest text-crimson-deep font-semibold">
-            Module 02 · Chronological Historical Index
+            Chronological Historical Index
           </p>
           <h1 className="font-serif text-3xl sm:text-4xl font-bold text-ink mt-1">
             {t.timeline.heading}

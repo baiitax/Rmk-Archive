@@ -29,7 +29,7 @@ export default function TimelinePage() {
 
   return (
     <EditorialPageShell
-      eyebrow="Chronological Explorer · 1975 – Present (Page 06)"
+      eyebrow="Chronological Explorer · 1975 – Present"
       title="Master Historical Timeline"
       subtitle="Explore documented milestones across civil engineering, legislative chambers, two separate Kano governorships, federal defence, Senate service, and post-office public engagements."
       breadcrumbs={[{ label: "Historical Timeline" }]}

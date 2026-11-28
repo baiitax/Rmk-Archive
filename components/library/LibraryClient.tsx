@@ -131,7 +131,7 @@ export function LibraryClient({
       <div className="relative z-10 max-w-archive mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       <header className="pb-6 border-b border-stone-warm/70">
         <p className="font-mono text-[11px] uppercase tracking-widest text-crimson-deep font-semibold">
-          Module 05 · Unified Archival Repository &amp; Source Registry
+          Unified Archival Repository &amp; Source Registry
         </p>
         <h1 className="font-serif text-3xl sm:text-4xl font-bold text-ink mt-1">
           {t.library.heading}

@@ -16,7 +16,7 @@ export default function AdminProfilePage() {
     <div className="space-y-6">
       <header className="pb-4 border-b border-stone-warm/70 space-y-1">
         <p className="font-mono text-[11px] uppercase tracking-widest text-crimson-deep font-semibold">
-          Admin Group A · Account Profile (Page 57)
+          Admin Group A · Account Profile
         </p>
         <h1 className="font-serif text-2xl sm:text-3xl font-bold text-ink">
           Administrative Account Profile

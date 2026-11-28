@@ -25,7 +25,7 @@ export default function AdminContestedRecordsPage() {
 
   return (
     <AdminTableTemplate
-      eyebrow="Admin Group C · Neutrality & Contested History (Page 73)"
+      eyebrow="Admin Group C · Neutrality & Contested History"
       title="Manage Contested Records"
       description="Maintain neutral multi-perspective dossiers where credible sources, successor administrations, auditors, or fact-checkers materially disagree."
       createHref="/admin/contested-records/new"

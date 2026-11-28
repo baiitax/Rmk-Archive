@@ -54,7 +54,7 @@ export default function LocationsDirectoryPage() {
       heroImagePosition="50% 45%"
       subNav={[
         { label: "Legacy Database", href: "/legacy" },
-        { label: "17 Sectors", href: "/sectors" },
+        { label: "19 Sectors", href: "/sectors" },
         { label: "Kano 44 LGAs", href: "/locations", active: true },
         { label: "Archive Statistics", href: "/statistics" },
       ]}

@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "The Kwankwaso Legacy — Digital Historical Archive",
     description:
-      "Explore the public record, 247-row Master Project Register, primary sources, and historical milestones spanning decades of public service.",
+      "Explore 234 canonical projects, programmes, and public activities across 19 active controlled sectors, all 44 Kano LGAs, primary sources, and historical milestones.",
     type: "website",
     locale: "en_NG",
     siteName: "The Kwankwaso Legacy — Digital Historical Archive",

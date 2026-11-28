@@ -30,7 +30,7 @@ export default async function AdminContestedRecordEditorPage({
 
   return (
     <AdminRecordFormTemplate
-      eyebrow={`Admin Group C · ${isNew ? "New Contested Dossier" : `Edit ${record!.catalogId}`} (Page 74)`}
+      eyebrow={`Admin Group C · ${isNew ? "New Contested Dossier" : `Edit ${record!.catalogId}`}`}
       title={isNew ? "Create Contested Historical Record" : `Edit: ${record!.title}`}
       subtitle="Every contested dossier must present competing documented claims neutrally with independent citations."
       backHref="/admin/contested-records"
@@ -42,7 +42,7 @@ export default async function AdminContestedRecordEditorPage({
         { name: "disputedDetail", label: "Specific Disputed Detail", type: "text", required: true, defaultValue: record?.disputedDetail ?? "" },
         { name: "archivalStatus", label: "Archival Status", type: "select", required: true, options: Object.keys(VERIFICATION_STATUSES), defaultValue: record?.archivalStatus ?? "Contested" },
         { name: "eventSummary", label: "Neutral Event Summary", type: "textarea", required: true, defaultValue: record?.eventSummary ?? "" },
-        { name: "officialOrLegalRecord", label: "Official / Legal Position", type: "textarea", defaultValue: record?.officialOrLegalRecord ?? "" },
+        { name: "officialRecord", label: "Official & Institutional Position", type: "textarea", defaultValue: record?.officialRecord ?? "" },
         { name: "independentEvidence", label: "Independent Reporting / Evaluation", type: "textarea", defaultValue: record?.independentEvidence ?? "" },
         { name: "editorialAssessment", label: "Editorial Assessment", type: "textarea", defaultValue: record?.editorialAssessment ?? "" },
       ]}

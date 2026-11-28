@@ -25,7 +25,7 @@ export default function MethodologyCopyrightPage() {
 
   return (
     <EditorialPageShell
-      eyebrow="Research Methodology · Intellectual Property & Rights Clearance (Page 36)"
+      eyebrow="Research Methodology · Intellectual Property & Rights Clearance"
       title="Copyright & Archival Reuse Policy"
       subtitle="The archive respects Nigerian and international copyright law by strictly separating open public-domain / Creative Commons materials from copyrighted third-party press and academic publications."
       breadcrumbs={[

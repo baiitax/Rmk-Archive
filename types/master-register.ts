@@ -1,3 +1,10 @@
+import type {
+  ProjectLifecycleStatus,
+  ProjectRecordType,
+  ProjectSector,
+  VerificationStatus,
+} from "./archive";
+
 export type RegisterAdministrationCode = "ADMIN_A" | "ADMIN_B";
 
 export interface RegisterAdministrationMeta {
@@ -76,6 +83,15 @@ export interface MasterRegisterRecord {
   isCrossReference: boolean;
   crossReferenceCategory: string | null;
   sourcePage: number;
+  /** Enriched Workstream B/C canonical sector, record type, and route slug */
+  primarySector?: ProjectSector;
+  secondarySectors?: ProjectSector[];
+  recordType?: ProjectRecordType;
+  lifecycleStatus?: ProjectLifecycleStatus;
+  verificationStatus?: VerificationStatus;
+  classificationReviewFlag?: boolean;
+  classificationReviewNote?: string;
+  canonicalProjectId?: string;
 }
 
 export interface LgaRegisterEntry {

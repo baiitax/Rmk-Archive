@@ -5,12 +5,17 @@ import Link from "next/link";
 import {
   AlertCircle,
   ArrowLeft,
+  ArrowUpRight,
   Building2,
   Calendar,
+  CheckCircle2,
+  ClipboardCheck,
   FileText,
   Landmark,
+  Layers,
   MapPin,
   Scale,
+  XCircle,
 } from "lucide-react";
 import type {
   ArchiveDocument,
@@ -21,6 +26,7 @@ import type {
   TimelineEvent,
 } from "@/types/archive";
 import { getCuratedPhotoForProject } from "@/data/media";
+import { toLocationSlug, toSectorSlug } from "@/lib/archive/slugs";
 import { useLanguage } from "@/lib/i18n/context";
 import {
   CatalogIdBadge,
@@ -47,6 +53,8 @@ import { ScrollReveal } from "@/components/motion/ScrollReveal";
 export function ProjectDetailView({
   project,
   era,
+  constituentProjects = [],
+  relatedProjects = [],
   relatedEvents,
   relatedDocuments,
   relatedContested,
@@ -54,6 +62,8 @@ export function ProjectDetailView({
 }: {
   project: LegacyProject;
   era: EraChapter | null;
+  constituentProjects?: LegacyProject[];
+  relatedProjects?: LegacyProject[];
   relatedEvents: TimelineEvent[];
   relatedDocuments: ArchiveDocument[];
   relatedContested: ContestedRecord[];
@@ -65,6 +75,15 @@ export function ProjectDetailView({
     [sources]
   );
   const projectPhoto = getCuratedPhotoForProject(project.id);
+  const completeness = project.completeness;
+  const completenessBadgeTone =
+    completeness?.status === "Complete"
+      ? "bg-emerald-950/70 text-emerald-200 border-emerald-500/40"
+      : completeness?.status === "Partially documented"
+        ? "bg-amber-950/60 text-amber-200 border-amber-400/40"
+        : completeness?.status === "Awaiting verification"
+          ? "bg-sky-950/60 text-sky-200 border-sky-400/40"
+          : "bg-rose-950/60 text-rose-200 border-rose-400/40";
 
   const chronologyRows = [
     { label: "Announcement Date", value: project.chronology.announcementDate },
@@ -106,13 +125,29 @@ export function ProjectDetailView({
           </nav>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] px-2.5 py-1 rounded-[2px] bg-gold/20 text-gold-light border border-gold/40 font-semibold">
+            <Link
+              href={`/sectors/${toSectorSlug(project.sector)}`}
+              className="font-mono text-[10px] uppercase tracking-[0.2em] px-2.5 py-1 rounded-[2px] bg-gold/20 text-gold-light border border-gold/40 font-semibold hover:bg-gold/30 transition-colors"
+            >
               {project.sector}
+            </Link>
+            <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-[2px] bg-ivory/12 text-ivory border border-ivory/25 font-semibold">
+              {project.recordType}
             </span>
             <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-[2px] bg-ivory/10 text-ivory/90 border border-ivory/20">
               {project.administration}
             </span>
+            <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-[2px] bg-crimson-deep/80 text-ivory border border-gold/30">
+              Status: {project.lifecycleStatus}
+            </span>
             <VerificationBadge status={project.verificationStatus} compact />
+            {completeness ? (
+              <span
+                className={`font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-[2px] border font-semibold ${completenessBadgeTone}`}
+              >
+                {completeness.status} ({completeness.documentedCount}/9)
+              </span>
+            ) : null}
           </div>
 
           <h1 className="font-display text-3xl sm:text-5xl font-semibold text-ivory leading-[1.08] max-w-4xl">
@@ -157,14 +192,41 @@ export function ProjectDetailView({
               />
 
               <ArchivalPlacard
-                title="Project Identification Placard"
+                title="Project Identification & Classification"
                 items={[
                   {
-                    label: "Catalog ID",
-                    value: <span className="font-mono">{project.catalogId}</span>,
+                    label: "Canonical ID",
+                    value: (
+                      <span className="font-mono">
+                        {project.catalogId}
+                        {project.registerCatalogId &&
+                        project.registerCatalogId !== project.catalogId
+                          ? ` (${project.registerCatalogId})`
+                          : ""}
+                      </span>
+                    ),
                   },
                   {
-                    label: "Status",
+                    label: "Record Type",
+                    value: (
+                      <span className="font-semibold text-ink">
+                        {project.recordType}
+                        {project.isThematicDossierOverview
+                          ? " (Thematic Overview — Excluded from Unique Count)"
+                          : ""}
+                      </span>
+                    ),
+                  },
+                  {
+                    label: "Lifecycle Status",
+                    value: (
+                      <span className="font-mono text-xs font-semibold text-crimson-deep">
+                        {project.lifecycleStatus}
+                      </span>
+                    ),
+                  },
+                  {
+                    label: "Verification",
                     value: (
                       <VerificationBadge
                         status={project.verificationStatus}
@@ -185,12 +247,145 @@ export function ProjectDetailView({
                       project.administration
                     ),
                   },
-                  { label: "Sector", value: project.sector },
-                  { label: "Classification", value: project.classification },
-                  { label: "LGA / Scope", value: `${project.lga} (${project.scope})` },
+                  {
+                    label: "Primary Sector",
+                    value: (
+                      <Link
+                        href={`/sectors/${toSectorSlug(project.sector)}`}
+                        className="text-crimson-deep underline underline-offset-2 font-medium"
+                      >
+                        {project.sector}
+                      </Link>
+                    ),
+                  },
+                  ...(project.secondarySectors &&
+                  project.secondarySectors.length > 0
+                    ? [
+                        {
+                          label: "Secondary Sectors",
+                          value: (
+                            <span className="flex flex-wrap gap-1.5">
+                              {project.secondarySectors.map((sec) => (
+                                <Link
+                                  key={sec}
+                                  href={`/sectors/${toSectorSlug(sec)}`}
+                                  className="text-[11px] underline underline-offset-2 text-slate-archival hover:text-crimson-deep"
+                                >
+                                  {sec}
+                                </Link>
+                              ))}
+                              <span className="block w-full text-[10px] text-slate-archival italic">
+                                Cross-sector association only (not double-counted)
+                              </span>
+                            </span>
+                          ),
+                        },
+                      ]
+                    : []),
+                  {
+                    label: "State & LGA(s)",
+                    value: (
+                      <span className="space-y-1 block">
+                        <span className="block">{project.state}</span>
+                        {project.lgas && project.lgas.length > 0 ? (
+                          <span className="flex flex-wrap gap-1">
+                            {project.lgas.map((lgaName) => (
+                              <Link
+                                key={lgaName}
+                                href={`/locations/${toLocationSlug(lgaName)}`}
+                                className="inline-block font-mono text-[10px] px-1.5 py-0.5 rounded-[2px] bg-parchment border border-stone-warm text-crimson-deep hover:bg-brand-light"
+                              >
+                                {lgaName}
+                              </Link>
+                            ))}
+                          </span>
+                        ) : (
+                          <span className="text-xs text-slate-archival">
+                            {project.isStatewide
+                              ? "Statewide (All 44 Kano LGAs)"
+                              : project.lga}
+                          </span>
+                        )}
+                      </span>
+                    ),
+                  },
                   { label: "Location", value: project.location },
+                  {
+                    label: "Coordinates",
+                    value: (
+                      <span className="text-xs text-slate-archival italic">
+                        {project.coordinatesDisplay ??
+                          "Not documented in available sources"}
+                      </span>
+                    ),
+                  },
                 ]}
               />
+
+              {/* Workstream C3: 9-Dimension Record Completeness Scorecard */}
+              {completeness ? (
+                <div className="glass-panel rounded-sm p-4 space-y-3 border-l-4 border-l-crimson-deep">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-crimson-deep font-semibold inline-flex items-center gap-1.5">
+                      <ClipboardCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Record Completeness Scorecard</span>
+                    </span>
+                    <span className="font-mono text-[11px] font-semibold text-ink">
+                      {completeness.documentedCount}/{completeness.totalDimensions}
+                    </span>
+                  </div>
+                  <p className="text-xs font-semibold text-ink">
+                    Status:{" "}
+                    <span className="text-crimson-deep">
+                      {completeness.status}
+                    </span>
+                  </p>
+                  <ul className="grid grid-cols-1 gap-1 text-[11px]">
+                    {(
+                      [
+                        ["projectIdentity", "Project Identity"],
+                        ["sector", "Primary Sector"],
+                        ["administration", "Administration Attribution"],
+                        ["location", "Location / LGA"],
+                        ["date", "Documented Chronology"],
+                        ["description", "Neutral Factual Description"],
+                        ["financialInformation", "Documented Financial Figure"],
+                        ["lifecycleStatus", "Documented Lifecycle Status"],
+                        ["supportingSources", "Supporting Source Citations"],
+                      ] as const
+                    ).map(([key, label]) => {
+                      const ok = completeness.dimensions[key];
+                      return (
+                        <li
+                          key={key}
+                          className="flex items-center justify-between gap-2 py-0.5 border-b border-stone-warm/40 last:border-0"
+                        >
+                          <span className={ok ? "text-ink" : "text-slate-archival"}>
+                            {label}
+                          </span>
+                          {ok ? (
+                            <CheckCircle2
+                              className="w-3.5 h-3.5 text-emerald-700 shrink-0"
+                              aria-label="Documented"
+                            />
+                          ) : (
+                            <XCircle
+                              className="w-3.5 h-3.5 text-amber-700 shrink-0"
+                              aria-label="Not documented in available sources"
+                            />
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  {completeness.missingFields.length > 0 ? (
+                    <p className="text-[11px] text-slate-archival bg-ivory border border-stone-warm/60 p-2.5 rounded-sm leading-relaxed">
+                      <strong className="text-ink">Open archival gaps:</strong>{" "}
+                      {completeness.missingFields.join("; ")}.
+                    </p>
+                  ) : null}
+                </div>
+              ) : null}
 
               {/* Compact Lifecycle Snapshot in Visual Column */}
               <div className="glass-panel rounded-sm p-4 space-y-2.5">
@@ -239,6 +434,80 @@ export function ProjectDetailView({
                     ? project.shortSummaryHa
                     : project.shortSummary}
                 </p>
+
+                {/* Alternative / Historical Names & Classification Rationale */}
+                {(project.alternativeNames && project.alternativeNames.length > 0) ||
+                project.classificationRationale ? (
+                  <div className="bg-gallery-white/80 border border-stone-warm/70 rounded-sm p-4 text-xs space-y-2">
+                    {project.alternativeNames &&
+                    project.alternativeNames.length > 0 ? (
+                      <p className="text-ink/90">
+                        <strong className="font-mono uppercase tracking-wider text-slate-archival mr-1.5">
+                          Historical / Alternative Names:
+                        </strong>
+                        {project.alternativeNames.join(" · ")}
+                      </p>
+                    ) : null}
+                    {project.classificationRationale ? (
+                      <p className="text-ink/90">
+                        <strong className="font-mono uppercase tracking-wider text-slate-archival mr-1.5">
+                          Sector Classification Rationale:
+                        </strong>
+                        {project.classificationRationale}
+                      </p>
+                    ) : null}
+                  </div>
+                ) : null}
+
+                {/* Thematic Multi-Project Overview Disclosure (Prevents Double-Counting) */}
+                {project.isThematicDossierOverview ? (
+                  <div className="bg-amber-50 border border-amber-300/80 border-l-4 border-l-amber-700 rounded-sm p-4 text-xs text-ink space-y-2">
+                    <p className="font-mono uppercase tracking-wider font-semibold text-amber-900 flex items-center gap-1.5">
+                      <Layers className="w-4 h-4" aria-hidden="true" />
+                      <span>
+                        Thematic Multi-Project Overview Dossier (Excluded from Unique Counts)
+                      </span>
+                    </p>
+                    <p className="leading-relaxed">
+                      This editorial synthesis examines multiple separately
+                      cataloged projects together. To prevent double-counting,
+                      this overview is excluded from unique archive totals while
+                      each individual project below is counted once under its
+                      primary sector.
+                    </p>
+                    {constituentProjects.length > 0 ? (
+                      <div className="pt-1 flex flex-wrap gap-2">
+                        {constituentProjects.map((cp) => (
+                          <Link
+                            key={cp.id}
+                            href={`/legacy/${cp.id}`}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-white border border-amber-300 text-crimson-deep font-medium hover:bg-brand-light transition-colors"
+                          >
+                            <span className="font-mono text-[10px]">
+                              {cp.catalogId}
+                            </span>
+                            <span>{cp.title}</span>
+                            <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                          </Link>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                ) : null}
+
+                {/* Editorial Review Flag Disclosure (Workstreams A3 / B2 / D2) */}
+                {project.classificationReviewFlag &&
+                project.classificationReviewNote ? (
+                  <div className="bg-brand-light border border-brand-primary/30 border-l-4 border-l-brand-primary rounded-sm p-4 text-xs text-brand-deep space-y-1">
+                    <p className="font-mono uppercase tracking-wider font-semibold flex items-center gap-1.5">
+                      <AlertCircle className="w-4 h-4" aria-hidden="true" />
+                      <span>Editorial Review Flag</span>
+                    </p>
+                    <p className="leading-relaxed">
+                      {project.classificationReviewNote}
+                    </p>
+                  </div>
+                ) : null}
 
                 {/* Present-Day Condition Banner — Explicitly Separated from Historical Lifecycle */}
                 <div className="glass-panel rounded-sm p-4 border-l-4 border-l-navy space-y-1.5">
@@ -392,7 +661,7 @@ export function ProjectDetailView({
                             </>
                           ) : (
                             <p className="text-slate-archival italic">
-                              Not established in archive
+                              Not documented in available sources
                             </p>
                           )}
                         </div>
@@ -428,8 +697,11 @@ export function ProjectDetailView({
                   </p>
 
                   {project.financialRecords.length === 0 ? (
-                    <div className="glass-panel rounded-sm p-5 text-sm text-slate-archival">
-                      {t.legacy.financialEmptyNote}
+                    <div className="glass-panel rounded-sm p-5 text-sm text-slate-archival space-y-1.5">
+                      <p className="font-semibold text-ink">
+                        Not documented in available sources
+                      </p>
+                      <p>{t.legacy.financialEmptyNote}</p>
                     </div>
                   ) : (
                     <div className="overflow-x-auto glass-panel rounded-sm">
@@ -682,6 +954,45 @@ export function ProjectDetailView({
                           <li key={idx}>{note}</li>
                         ))}
                       </ul>
+                    </div>
+                  ) : null}
+
+                  {project.narrative.historicalSignificance ? (
+                    <div className="glass-panel rounded-sm p-5 border-l-4 border-l-gold space-y-1.5">
+                      <h3 className="font-mono text-xs uppercase tracking-wider text-crimson-deep font-semibold">
+                        Historical Significance &amp; Institutional Context
+                      </h3>
+                      <p className="text-sm text-ink/90 leading-relaxed">
+                        {project.narrative.historicalSignificance}
+                      </p>
+                    </div>
+                  ) : null}
+
+                  {relatedProjects.length > 0 ? (
+                    <div className="space-y-3">
+                      <h3 className="font-serif text-lg font-bold text-ink">
+                        Related Archive Records &amp; Same-Sector Projects
+                      </h3>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {relatedProjects.map((rp) => (
+                          <Link
+                            key={rp.id}
+                            href={`/legacy/${rp.id}`}
+                            className="block glass-panel glass-panel--interactive p-4 rounded-sm space-y-1"
+                          >
+                            <div className="flex items-center justify-between gap-2 font-mono text-[10px] text-slate-archival">
+                              <span>{rp.catalogId}</span>
+                              <span>{rp.recordType}</span>
+                            </div>
+                            <p className="text-sm font-semibold text-crimson-deep leading-snug">
+                              {rp.title}
+                            </p>
+                            <p className="text-[11px] text-slate-archival">
+                              {rp.sector} · {rp.administration}
+                            </p>
+                          </Link>
+                        ))}
+                      </div>
                     </div>
                   ) : null}
 

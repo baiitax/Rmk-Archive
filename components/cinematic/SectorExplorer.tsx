@@ -14,6 +14,7 @@ export interface SectorExplorerItem {
   name: ProjectSector;
   description: string;
   projectCount: number;
+  secondaryCount?: number;
   verifiedCount: number;
 }
 
@@ -36,9 +37,9 @@ export function SectorExplorer({
         <AnimatedSectionHeading
           id="sector-explorer-heading"
           theme="dark"
-          eyebrow="17 Controlled Policy Sectors"
+          eyebrow={`${sectors.length} Active Controlled Sectors`}
           title="Explore by Sector"
-          description="Counts reflect cataloged database records currently indexed in this archive — not claimed totals of all historical projects. Sectors with zero entries indicate active research priority."
+          description="Every unique project, programme, and public activity is assigned one primary sector by principal purpose — secondary sector associations are tracked separately so total counts are never inflated."
           action={
             !showAll ? (
               <Link
@@ -104,7 +105,10 @@ export function SectorExplorer({
                     <span className="text-ivory/55">
                       {sec.verifiedCount > 0
                         ? `${sec.verifiedCount} verified`
-                        : "Research open"}
+                        : "Documented"}
+                      {sec.secondaryCount && sec.secondaryCount > 0
+                        ? ` · +${sec.secondaryCount} secondary`
+                        : ""}
                     </span>
                     <span className="inline-flex items-center gap-1 text-gold-light group-hover:translate-x-0.5 transition-transform">
                       <span>Explore</span>

@@ -3,7 +3,7 @@
  *
  * Enforces strict separation between historical fact, official claims,
  * independent reporting, project lifecycle stages, financial categories,
- * date precision, and editorial verification statuses.
+ * date precision, controlled sector classification, and editorial verification.
  */
 
 export type ArchiveLocale = "en" | "ha";
@@ -28,6 +28,15 @@ export type EditorialWorkflowState =
   | "Rejected"
   | "Superseded"
   | "Archived";
+
+export type ContentPublicationStatus =
+  | "Draft"
+  | "Under research"
+  | "Awaiting review"
+  | "Approved for publication"
+  | "Published"
+  | "Archived"
+  | "Excluded from public archive";
 
 export type SourceTier = 1 | 2 | 3 | 4 | 5 | 6;
 
@@ -72,29 +81,44 @@ export type TimelineRecordType =
   | "Election"
   | "Policy"
   | "Project"
-  | "Legislation"
   | "Speech"
   | "Official document"
   | "Historical context";
 
+/**
+ * Controlled, non-duplicative, non-empty primary sector taxonomy
+ * grounded strictly in verified historical archive records.
+ */
 export type ProjectSector =
-  | "Infrastructure"
+  | "Education"
+  | "Healthcare and Public Health"
   | "Roads and Transportation"
-  | "Education and Human Capital"
-  | "Healthcare"
-  | "Agriculture"
-  | "Water and Drainage"
-  | "Urban Development"
-  | "Housing"
+  | "Water Supply and Sanitation"
+  | "Drainage and Flood Control"
+  | "Agriculture and Rural Development"
+  | "Housing and Urban Development"
   | "Markets and Commerce"
-  | "Defence and Security"
-  | "Legislation and Governance"
-  | "Youth Development"
-  | "Women and Social Development"
-  | "Sports"
-  | "Social Welfare"
-  | "Institutional Development"
-  | "Other documented sectors";
+  | "Youth Development and Empowerment"
+  | "Women Development and Empowerment"
+  | "Sports and Recreation"
+  | "Security and Public Safety"
+  | "Public Administration and Government Institutions"
+  | "Community Development"
+  | "Environment and Sanitation"
+  | "Energy and Electricity"
+  | "Industrial and Economic Development"
+  | "Social Welfare and Poverty Reduction"
+  | "Religious and Community Institutions";
+
+export type ProjectRecordType =
+  | "Individual Project"
+  | "Programme"
+  | "Policy / Institutional Activity";
+
+export type ProjectAdministrationCode =
+  | "ADMIN_A"
+  | "ADMIN_B"
+  | "FEDERAL_MOD";
 
 export type ProjectLifecycleStage =
   | "Announced"
@@ -104,6 +128,46 @@ export type ProjectLifecycleStage =
   | "Commissioned"
   | "Operational"
   | "Independently Evaluated";
+
+export type ProjectLifecycleStatus =
+  | "Proposed"
+  | "Announced"
+  | "Approved"
+  | "Contracted"
+  | "Commenced"
+  | "Under construction"
+  | "Completed"
+  | "Commissioned"
+  | "Operational"
+  | "Rehabilitated"
+  | "Expanded"
+  | "Suspended"
+  | "Abandoned"
+  | "Status unknown";
+
+export type CompletenessStatus =
+  | "Complete"
+  | "Partially documented"
+  | "Incomplete"
+  | "Awaiting verification";
+
+export interface ProjectCompletenessScorecard {
+  status: CompletenessStatus;
+  documentedCount: number;
+  totalDimensions: 9;
+  dimensions: {
+    projectIdentity: boolean;
+    sector: boolean;
+    administration: boolean;
+    location: boolean;
+    date: boolean;
+    description: boolean;
+    financialInformation: boolean;
+    lifecycleStatus: boolean;
+    supportingSources: boolean;
+  };
+  missingFields: string[];
+}
 
 export type FinancialCategory =
   | "Original Announced Amount"
@@ -117,9 +181,7 @@ export type FinancialCategory =
 export type DocumentType =
   | "Government publication"
   | "Official speech"
-  | "Legislative bill / motion"
   | "Hansard record"
-  | "Government gazette"
   | "Official report"
   | "Budget document"
   | "Policy document"
@@ -210,7 +272,7 @@ export interface ContestedRecord {
   disputedDetail: string;
   eventSummary: string;
   eventSummaryHa?: string;
-  officialOrLegalRecord: string;
+  officialRecord: string;
   independentEvidence: string;
   alternativeAccounts: string;
   editorialAssessment: string;
@@ -300,18 +362,44 @@ export interface FinancialRecord {
 export interface LegacyProject {
   id: string;
   catalogId: string;
+  /** Optional cross-link to the source Master Register catalog ID when this dossier represents a canonical register entry */
+  registerCatalogId?: string | null;
+  /** Historical or alternative project names documented in sources */
+  alternativeNames?: string[];
+  /** Distinguishes individual physical projects from programmes and policy/institutional activities */
+  recordType: ProjectRecordType;
+  /** Marks thematic multi-project overview dossiers excluded from unique counts to prevent double-counting */
+  isThematicDossierOverview?: boolean;
+  /** Constituent individual canonical project IDs when isThematicDossierOverview is true */
+  constituentProjectIds?: string[];
   title: string;
   titleHa?: string;
   shortSummary: string;
   shortSummaryHa?: string;
   eraId: string;
+  administrationCode: ProjectAdministrationCode;
   administration: string;
+  /** Single primary sector (unique project count basis) */
   sector: ProjectSector;
+  /** Optional secondary sector associations (never inflate overall counts) */
+  secondarySectors?: ProjectSector[];
+  /** Explicit documented rationale explaining primary sector assignment */
+  classificationRationale?: string;
+  /** Flags records with mixed scope or duplicate-overlap notes awaiting manual review */
+  classificationReviewFlag?: boolean;
+  classificationReviewNote?: string;
   classification: string;
   scope: GeographicScope;
+  state: string;
   location: string;
   lga: string;
-  /** Explicit attribution separation (Section 2.3) */
+  /** Explicit normalized Kano LGA list for multi-LGA or single-LGA attribution */
+  lgas?: string[];
+  isStatewide?: boolean;
+  coordinatesDisplay?: string;
+  /** Documented lifecycle status from the controlled 14-status vocabulary */
+  lifecycleStatus: ProjectLifecycleStatus;
+  /** Explicit attribution separation */
   attribution: {
     sponsoringGovernment: string;
     responsibleInstitution: string;
@@ -345,13 +433,18 @@ export interface LegacyProject {
     postAdministrationContinuity: string;
     presentDayStatus: string;
     presentDayStatusVerification: VerificationStatus;
+    historicalSignificance?: string;
   };
+  relatedProjectIds?: string[];
   relatedEventIds: string[];
   relatedDocumentIds: string[];
   relatedContestedIds: string[];
   researchNotes: string[];
+  sourcePageRef?: number | null;
   verificationStatus: VerificationStatus;
   workflowState: EditorialWorkflowState;
+  publicationStatus?: ContentPublicationStatus;
+  completeness?: ProjectCompletenessScorecard;
   citations: SourceCitation[];
 }
 
@@ -464,12 +557,37 @@ export interface MediaAsset {
   relatedCatalogIds: string[];
 }
 
+export interface SectorReconciliationRow {
+  sector: ProjectSector;
+  firstAdminCount: number;
+  secondAdminCount: number;
+  federalCount: number;
+  individualProjects: number;
+  programmes: number;
+  policyActivities: number;
+  totalUnique: number;
+  secondaryAssociations: number;
+  completeCount: number;
+  partiallyDocumentedCount: number;
+  incompleteCount: number;
+  awaitingVerificationCount: number;
+  reviewFlagCount: number;
+}
+
 export interface ArchiveMetrics {
   publishedErasCount: number;
   formalOfficesErasCount: number;
   catalogedRecordsTotal: number;
   timelineEventsCount: number;
   publishedProjectsCount: number;
+  individualProjectsCount: number;
+  programmesCount: number;
+  policyActivitiesCount: number;
+  firstAdminCount: number;
+  secondAdminCount: number;
+  federalCount: number;
+  deepDiveDossiersCount: number;
+  activeSectorsCount: number;
   sourceRecordsCount: number;
   documentsCount: number;
   contestedRecordsCount: number;

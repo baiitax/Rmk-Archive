@@ -38,7 +38,7 @@ export default function VisualArchivePage() {
 
   return (
     <EditorialPageShell
-      eyebrow="Visual & Documentary Archive · Page 30"
+      eyebrow="Visual & Documentary Archive"
       title="Historical Photography & Media Gallery"
       subtitle="Every photograph is preserved with honest provenance metadata, bilingual captions, and explicit copyright status. Select any photograph to launch the keyboard-navigable full-screen lightbox."
       breadcrumbs={[

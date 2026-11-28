@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     "Accessibility architecture, keyboard navigation, reduced-motion safeguards, bilingual English/Hausa readability, and transparent known limitations.",
 };
 
-const LEGAL_SUBNAV = [
+const GOVERNANCE_SUBNAV = [
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms of Use", href: "/terms" },
   { label: "Accessibility", href: "/accessibility", active: true },
@@ -29,11 +29,11 @@ export default function AccessibilityStatementPage() {
 
   return (
     <EditorialPageShell
-      eyebrow="Inclusive Design · WCAG 2.2 AA Target (Page 47)"
+      eyebrow="Inclusive Design · WCAG 2.2 AA Target"
       title="Accessibility Statement"
       subtitle="The Rabiu Musa Kwankwaso Digital Archive is engineered to be readable, navigable, and usable across assistive technologies, keyboard-only workflows, and Nigerian mobile networks."
       breadcrumbs={[{ label: "Accessibility Statement" }]}
-      subNav={LEGAL_SUBNAV}
+      subNav={GOVERNANCE_SUBNAV}
     >
       <div className="space-y-6 max-w-4xl">
         <section className="glass-panel rounded-sm p-6 space-y-3">

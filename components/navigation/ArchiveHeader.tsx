@@ -85,7 +85,7 @@ const NAV_ITEMS: NavGroupItem[] = [
       {
         href: "/eras/first-tenure-governor-of-kano-state",
         label: "Governor — 1st Term (1999–2003)",
-        description: "Administration A: 107 register records & KUT Wudil",
+        description: "Administration A: 105 canonical records & KUT Wudil",
       },
       {
         href: "/eras/minister-of-defence",
@@ -117,8 +117,8 @@ const NAV_ITEMS: NavGroupItem[] = [
     children: [
       {
         href: "/legacy",
-        label: "Master Project Register (247)",
-        description: "Full 46-category register & 12 curated deep-dive dossiers",
+        label: "Canonical Project Register (234)",
+        description: "All 234 unique projects, programmes & activities across 19 sectors",
       },
       {
         href: "/legacy?tab=lgas",
@@ -617,7 +617,7 @@ export function ArchiveHeader() {
               >
                 <span className="inline-flex items-center gap-2.5">
                   <Search className="w-4 h-4 text-brand-primary" aria-hidden="true" />
-                  <span>Search 247 projects, LGAs, eras &amp; sources…</span>
+                  <span>Search 234 projects, 19 sectors, LGAs &amp; sources…</span>
                 </span>
                 <span className="font-mono text-[11px] text-brand-primary font-semibold">
                   Search
@@ -707,7 +707,7 @@ export function ArchiveHeader() {
                   onClick={() => setMobileOpen(false)}
                   className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm bg-brand-primary hover:bg-brand-deep text-white text-sm font-semibold shadow-brand-sm transition-colors"
                 >
-                  <span>Explore the Archive (247 Projects)</span>
+                  <span>Explore the Archive (234 Records)</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
 

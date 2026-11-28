@@ -128,7 +128,7 @@ describe("Evidentiary Integrity & Cross-Referential Links", () => {
     expect(metrics.formalOfficesErasCount).toBe(8);
     expect(metrics.publishedErasCount).toBe(ARCHIVE_ERAS.length);
     expect(metrics.timelineEventsCount).toBe(TIMELINE_EVENTS.length);
-    expect(metrics.publishedProjectsCount).toBe(LEGACY_PROJECTS.length);
+    expect(metrics.publishedProjectsCount).toBe(234);
     expect(metrics.documentsCount).toBe(ARCHIVE_DOCUMENTS.length);
     expect(metrics.sourceRecordsCount).toBe(ARCHIVE_SOURCES.length);
     expect(metrics.contestedRecordsCount).toBe(CONTESTED_RECORDS.length);

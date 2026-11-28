@@ -25,7 +25,7 @@ export default function AdminMediaPage() {
 
   return (
     <AdminTableTemplate
-      eyebrow="Admin Group D · Visual Archive & Cloudflare R2 Registry (Page 83)"
+      eyebrow="Admin Group D · Visual Archive & Cloudflare R2 Registry"
       title="Media Library Management"
       description="Audit photography rights clearance, Creative Commons / Public Domain licenses, creator credits, and related catalog IDs. Synthetic historical imagery is prohibited."
       createHref="/admin/media/new"

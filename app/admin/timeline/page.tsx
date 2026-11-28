@@ -25,7 +25,7 @@ export default function AdminTimelinePage() {
 
   return (
     <AdminTableTemplate
-      eyebrow="Admin Group C · Chronological Milestones (Page 66)"
+      eyebrow="Admin Group C · Chronological Milestones"
       title="Manage Timeline Events"
       description="Create and maintain dated milestones with strict date-precision tags, geographic scope classification, and linked citations."
       createHref="/admin/timeline/new"

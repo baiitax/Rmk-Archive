@@ -17,7 +17,7 @@ export default function LibraryPage() {
 
   return (
     <EditorialPageShell
-      eyebrow="Digital Reading Room · Primary & Institutional Holdings (Page 25)"
+      eyebrow="Digital Reading Room · Primary & Institutional Holdings"
       title="Documents, Speeches & Source Library"
       subtitle="Browse official publications, speeches, broadcast interviews, and the six-tier Master Source Registry complete with copyright notices and bilingual English/Hausa provenance."
       breadcrumbs={[{ label: "Digital Library" }]}

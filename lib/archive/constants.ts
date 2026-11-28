@@ -1,6 +1,10 @@
 import type {
+  CompletenessStatus,
+  ContentPublicationStatus,
   EditorialWorkflowState,
   ProjectLifecycleStage,
+  ProjectLifecycleStatus,
+  ProjectRecordType,
   ProjectSector,
   SourceCategory,
   SourceTier,
@@ -29,11 +33,11 @@ export const SOURCE_TIERS: Record<SourceTier, SourceTierMeta> = {
     shortLabelEn: "Tier 1 · Primary Official",
     shortLabelHa: "Daraja 1 · Ainihin Gwamnati",
     evidentiaryValue:
-      "Government gazettes, signed statutes, official budgets, court judgments, certified INEC returns, legislative Hansard, and authenticated official speeches.",
+      "Official publications, appropriation budgets, signed contracts, certified INEC returns, parliamentary Hansard, and authenticated official speeches.",
     limitations:
-      "Establishes official enactments, claims, or legal acts; an official announcement alone does not independently verify physical completion or social impact.",
+      "Establishes official enactments, claims, or executive acts; an official announcement alone does not independently verify physical completion or social impact.",
     appropriateUse:
-      "Foundational verification for dates of office, statutes, budgetary appropriations, electoral returns, and formal administrative acts.",
+      "Foundational verification for dates of office, budgetary appropriations, electoral returns, and formal administrative acts.",
     badgeTone: "olive",
   },
   2: {
@@ -45,7 +49,7 @@ export const SOURCE_TIERS: Record<SourceTier, SourceTierMeta> = {
     evidentiaryValue:
       "Ministry annual reports, university charters/portals, Debt Management Office tables, NUC accreditation records, and National Assembly institutional dossiers.",
     limitations:
-      "Institutional portals may omit administrative controversies or historical revisions; cross-checking against primary gazettes and independent audits remains essential.",
+      "Institutional portals may omit administrative controversies or historical revisions; cross-checking against primary archives and independent audits remains essential.",
     appropriateUse:
       "Confirming institutional existence, academic/operational structures, regulatory status, and agency-level milestones.",
     badgeTone: "olive",
@@ -75,7 +79,7 @@ export const SOURCE_TIERS: Record<SourceTier, SourceTierMeta> = {
     limitations:
       "Provides vital analytical context and comparative framing, though secondary interpretations may reflect methodological assumptions or incomplete primary archives.",
     appropriateUse:
-      "Political, constitutional, and socio-economic contextualization of eras, elections, and long-term policy outcomes.",
+      "Political, institutional, and socio-economic contextualization of eras, elections, and long-term policy outcomes.",
     badgeTone: "navy",
   },
   5: {
@@ -130,7 +134,7 @@ export const VERIFICATION_STATUSES: Record<VerificationStatus, VerificationStatu
     status: "Partially Verified",
     labelHa: "An Tabbatar da Wani Bangare",
     definitionEn:
-      "Core event or institutional existence is supported by credible independent reporting, while primary gazettes, audited costs, or exact dates remain pending.",
+      "Core event or institutional existence is supported by credible independent reporting, while primary official records, audited costs, or exact dates remain pending.",
     definitionHa:
       "An tabbatar da muhimman bayanai ta rahotanni masu zaman kansu, amma ainihin takardun gwamnati ko kudin aiki na jiran tabbaci.",
     tone: "navy",
@@ -139,7 +143,7 @@ export const VERIFICATION_STATUSES: Record<VerificationStatus, VerificationStatu
     status: "Pending Primary Source Verification",
     labelHa: "Yana Jiran Ainihin Takardar Tushe",
     definitionEn:
-      "Documented in secondary directories or press accounts; awaiting direct archival inspection of official gazettes, contracts, Hansard, or personnel files.",
+      "Documented in secondary directories or press accounts; awaiting direct archival inspection of official publications, contracts, Hansard, or personnel files.",
     definitionHa:
       "An same shi a bayanan sakandare ko jaridu; ana jiran ainihin takardar gwamnati, kwangila ko Hansard.",
     tone: "ochre",
@@ -241,24 +245,70 @@ export const PROJECT_LIFECYCLE_STAGES: {
   },
 ];
 
+export const PROJECT_LIFECYCLE_STATUSES: ProjectLifecycleStatus[] = [
+  "Proposed",
+  "Announced",
+  "Approved",
+  "Contracted",
+  "Commenced",
+  "Under construction",
+  "Completed",
+  "Commissioned",
+  "Operational",
+  "Rehabilitated",
+  "Expanded",
+  "Suspended",
+  "Abandoned",
+  "Status unknown",
+];
+
+export const PROJECT_RECORD_TYPES: ProjectRecordType[] = [
+  "Individual Project",
+  "Programme",
+  "Policy / Institutional Activity",
+];
+
+export const CONTENT_PUBLICATION_STATUSES: ContentPublicationStatus[] = [
+  "Draft",
+  "Under research",
+  "Awaiting review",
+  "Approved for publication",
+  "Published",
+  "Archived",
+  "Excluded from public archive",
+];
+
+export const COMPLETENESS_STATUSES: CompletenessStatus[] = [
+  "Complete",
+  "Partially documented",
+  "Incomplete",
+  "Awaiting verification",
+];
+
+/**
+ * Controlled 19-Sector Primary Taxonomy (Workstream B1 — zero empty sectors,
+ * zero duplicate/overlapping categories, zero legal-record classifications).
+ */
 export const PROJECT_SECTORS: ProjectSector[] = [
-  "Infrastructure",
+  "Education",
+  "Healthcare and Public Health",
   "Roads and Transportation",
-  "Education and Human Capital",
-  "Healthcare",
-  "Agriculture",
-  "Water and Drainage",
-  "Urban Development",
-  "Housing",
+  "Water Supply and Sanitation",
+  "Drainage and Flood Control",
+  "Agriculture and Rural Development",
+  "Housing and Urban Development",
   "Markets and Commerce",
-  "Defence and Security",
-  "Legislation and Governance",
-  "Youth Development",
-  "Women and Social Development",
-  "Sports",
-  "Social Welfare",
-  "Institutional Development",
-  "Other documented sectors",
+  "Youth Development and Empowerment",
+  "Women Development and Empowerment",
+  "Sports and Recreation",
+  "Security and Public Safety",
+  "Public Administration and Government Institutions",
+  "Community Development",
+  "Environment and Sanitation",
+  "Energy and Electricity",
+  "Industrial and Economic Development",
+  "Social Welfare and Poverty Reduction",
+  "Religious and Community Institutions",
 ];
 
 export const TIMELINE_RECORD_TYPES: TimelineRecordType[] = [
@@ -266,7 +316,6 @@ export const TIMELINE_RECORD_TYPES: TimelineRecordType[] = [
   "Election",
   "Policy",
   "Project",
-  "Legislation",
   "Speech",
   "Official document",
   "Historical context",

@@ -59,7 +59,7 @@ export const RESEARCH_BACKLOG: ResearchBacklogItem[] = [
     eraId: "era-04-first-governorship",
     priority: "High",
     neededPrimarySources: [
-      "Kano State Sharia Penal Code Law 2000 & KUST Wudil Enabling Law official gazettes",
+      "KUST Wudil Enabling Law (2000/2001) official publication and 1999–2003 institutional statutes",
       "Kano State Approved Budgets & Audited Financial Statements (1999–2003 and 2011–2015)",
       "Certified Justice Ahmed Badamasi Commission Report (2004), White Paper, and subsequent court orders",
     ],

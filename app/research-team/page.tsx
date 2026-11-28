@@ -40,7 +40,7 @@ export default function ResearchTeamPage() {
 
   return (
     <EditorialPageShell
-      eyebrow="Institutional Governance · Editorial Units (Page 42)"
+      eyebrow="Institutional Governance · Editorial Units"
       title="Research Structure & Editorial Governance"
       subtitle="How archival verification, citation review, translation provenance, and publication authorization are separated to protect historical neutrality."
       breadcrumbs={[

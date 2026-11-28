@@ -25,7 +25,7 @@ export default function AdminErasPage() {
 
   return (
     <AdminTableTemplate
-      eyebrow="Admin Group C · Era Chapters (Page 63)"
+      eyebrow="Admin Group C · Era Chapters"
       title="Manage Historical Eras"
       description="Maintain chronological era chapters, institutional context, date-validation assessments, and formal-office vs. post-office boundaries."
       createHref="/admin/eras/new"

@@ -25,7 +25,7 @@ export default function AdminSourcesPage() {
 
   return (
     <AdminTableTemplate
-      eyebrow="Admin Group D · Master Source Registry (Page 79)"
+      eyebrow="Admin Group D · Master Source Registry"
       title="Manage Sources"
       description="Maintain authoritative primary, institutional, press, academic, oral history, and secondary sources referenced across the archive."
       createHref="/admin/sources/new"

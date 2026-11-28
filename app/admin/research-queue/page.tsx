@@ -25,7 +25,7 @@ export default function AdminResearchQueuePage() {
 
   return (
     <AdminTableTemplate
-      eyebrow="Admin Group B · Primary Research Desk (Page 60)"
+      eyebrow="Admin Group B · Primary Research Desk"
       title="Research Queue"
       description="Active primary-source retrieval tasks awaiting official Kano State Gazettes, National Assembly Hansard, WRECA personnel logs, and audited financial statements."
       rows={rows}

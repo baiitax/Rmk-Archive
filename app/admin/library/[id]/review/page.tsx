@@ -75,7 +75,7 @@ export default async function AdminDocumentReviewPage({
 
       <header className="pb-4 border-b border-stone-warm/70 space-y-2">
         <p className="font-mono text-[11px] uppercase tracking-widest text-crimson-deep font-semibold">
-          Admin Group D · Document Verification &amp; Rights Audit (Page 78)
+          Admin Group D · Document Verification &amp; Rights Audit
         </p>
         <h1 className="font-serif text-2xl sm:text-3xl font-bold text-ink">
           Review: {doc.title}

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function AdminNewDocumentPage() {
   return (
     <AdminRecordFormTemplate
-      eyebrow="Admin Group D · Register Archival Document (Page 76)"
+      eyebrow="Admin Group D · Register Archival Document"
       title="Upload or Register Document"
       subtitle="Attach verified bibliographic provenance, copyright status, and English/Hausa transcript metadata. Full copyrighted third-party press articles must never be uploaded."
       backHref="/admin/library"

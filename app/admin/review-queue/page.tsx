@@ -23,7 +23,7 @@ export default function AdminReviewQueuePage() {
 
   return (
     <AdminTableTemplate
-      eyebrow="Admin Group B · Editorial Assessment Queue (Page 61)"
+      eyebrow="Admin Group B · Editorial Assessment Queue"
       title="Editorial Review Queue"
       description="Records staged across Draft, Research Review, Citation Review, Editorial Approval, and Published states. Records with zero citations are programmatically blocked from publication."
       rows={rows}

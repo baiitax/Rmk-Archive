@@ -29,7 +29,7 @@ export default function SourceClassificationPage() {
 
   return (
     <EditorialPageShell
-      eyebrow="Research Methodology · Standard 03 (Page 33)"
+      eyebrow="Research Methodology · Standard 03"
       title="Six-Tier Source Classification Framework"
       subtitle="Every source in the Master Source Registry is assigned one of six evidentiary tiers so researchers can weigh primary official records separately from contemporary press, academic studies, oral history, and secondary directories."
       breadcrumbs={[

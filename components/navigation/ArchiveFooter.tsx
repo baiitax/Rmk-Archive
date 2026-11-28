@@ -21,9 +21,9 @@ export function ArchiveFooter() {
     {
       title: "Projects & Collections",
       links: [
-        { href: "/legacy", label: "Master Project Register (247)" },
+        { href: "/legacy", label: "Canonical Project Register (234)" },
         { href: "/legacy?tab=lgas", label: "44-LGA Spatial Matrix" },
-        { href: "/sectors", label: "17 Controlled Sectors" },
+        { href: "/sectors", label: "19 Controlled Sectors" },
         { href: "/locations", label: "Kano 44 LGAs Explorer" },
         { href: "/project-lifecycle", label: "7-Stage Lifecycle Guide" },
         { href: "/library", label: "Document Library" },
@@ -67,10 +67,11 @@ export function ArchiveFooter() {
               <BrandWordmark inverted={true} showDescriptor={true} />
             </Link>
             <p className="text-sm text-white/80 leading-relaxed">
-              A Digital Record of Public Service documenting the 247-row Master
-              Project Register, public programmes, legislation, primary sources,
-              and contested historical questions across Kano State and Nigeria.
-              Non-partisan public history governed by transparent verification.
+              A Digital Record of Public Service documenting 234 canonical
+              projects, programmes, and public activities across 19 controlled
+              sectors, 44 Kano LGAs, primary sources, and contested historical
+              questions. Non-partisan public history governed by transparent
+              verification.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -113,7 +114,7 @@ export function ArchiveFooter() {
           ))}
         </div>
 
-        {/* Bottom Legal & Edition Bar */}
+        {/* Bottom Governance & Edition Bar */}
         <div className="pt-8 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-white/65">
           <span>
             The Kwankwaso Legacy — Digital Historical Archive · Kwankwasiyya

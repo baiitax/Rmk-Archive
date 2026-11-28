@@ -26,7 +26,7 @@ export default function AdminLegacyPage() {
 
   return (
     <AdminTableTemplate
-      eyebrow="Admin Group C · Legacy & Impact Database (Page 69)"
+      eyebrow="Admin Group C · Legacy & Impact Database"
       title="Manage Legacy Projects"
       description="Maintain public projects, Kano 44-LGA geographic attribution, seven-stage lifecycle histories, separated financial lines, and independent evaluations."
       createHref="/admin/legacy/new"

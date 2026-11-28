@@ -51,7 +51,7 @@ export default function ContactPage() {
 
   return (
     <EditorialPageShell
-      eyebrow="Institutional Channels · Editorial Desk Routing (Page 43)"
+      eyebrow="Institutional Channels · Editorial Desk Routing"
       title="Contact & Editorial Enquiries"
       subtitle="Select the appropriate archival channel below so research references, factual corrections, and rights enquiries reach the right review process."
       breadcrumbs={[{ label: "Contact & Editorial Enquiries" }]}

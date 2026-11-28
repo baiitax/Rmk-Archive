@@ -7,7 +7,7 @@ import { ProjectDetailView } from "@/components/legacy/ProjectDetailView";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return archiveRepository.getProjects().map((p) => ({ id: p.id }));
+  return archiveRepository.getAllRoutableProjects().map((p) => ({ id: p.id }));
 }
 
 export async function generateMetadata({
@@ -20,7 +20,15 @@ export async function generateMetadata({
   if (!project) return { title: "Project Record Not Found" };
   return {
     title: `${project.title} (${project.catalogId})`,
-    description: project.shortSummary,
+    description: `${project.recordType} · ${project.sector} · ${project.administration}. ${project.shortSummary}`,
+    alternates: {
+      canonical: `/legacy/${project.id}`,
+    },
+    openGraph: {
+      title: `${project.title} — Kwankwaso Historical Digital Archive`,
+      description: project.shortSummary,
+      type: "article",
+    },
   };
 }
 
@@ -49,6 +57,30 @@ export default async function ProjectDetailPage({
     .getContestedRecords()
     .filter((c) => project.relatedContestedIds.includes(c.id));
 
+  const constituentProjects = (project.constituentProjectIds ?? [])
+    .map((cid) => archiveRepository.getProjectById(cid))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+  const explicitRelatedIds = new Set(project.relatedProjectIds ?? []);
+  const explicitRelated = Array.from(explicitRelatedIds)
+    .map((rid) => archiveRepository.getProjectById(rid))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p))
+    .filter((p) => p.id !== project.id);
+
+  // Add up to 4 same-sector peer projects for scholarly cross-discovery
+  const sameSectorPeers = archiveRepository
+    .getProjects()
+    .filter(
+      (p) =>
+        p.sector === project.sector &&
+        p.id !== project.id &&
+        !explicitRelatedIds.has(p.id) &&
+        !(project.constituentProjectIds ?? []).includes(p.id)
+    )
+    .slice(0, 4);
+
+  const relatedProjects = [...explicitRelated, ...sameSectorPeers].slice(0, 6);
+
   const sourceIdSet = new Set<string>();
   project.citations.forEach((c) => sourceIdSet.add(c.sourceId));
   project.financialRecords.forEach((f) => sourceIdSet.add(f.sourceId));
@@ -61,6 +93,8 @@ export default async function ProjectDetailPage({
     <ProjectDetailView
       project={project}
       era={era}
+      constituentProjects={constituentProjects}
+      relatedProjects={relatedProjects}
       relatedEvents={relatedEvents}
       relatedDocuments={relatedDocuments}
       relatedContested={relatedContested}

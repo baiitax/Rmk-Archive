@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     "Accurate disclosure of browser storage, search preferences, evidence submission handling, and privacy protections in The Rabiu Musa Kwankwaso Digital Archive.",
 };
 
-const LEGAL_SUBNAV = [
+const GOVERNANCE_SUBNAV = [
   { label: "Privacy Policy", href: "/privacy", active: true },
   { label: "Terms of Use", href: "/terms" },
   { label: "Accessibility", href: "/accessibility" },
@@ -19,11 +19,11 @@ const LEGAL_SUBNAV = [
 export default function PrivacyPolicyPage() {
   return (
     <EditorialPageShell
-      eyebrow="Legal & Data Protection · Actual Application Behavior (Page 45)"
+      eyebrow="Data Protection & Privacy · Actual Application Behavior"
       title="Privacy Policy"
       subtitle="Effective Date: November 2026. This policy strictly reflects how the archive web application actually operates today—without fictional data-broker clauses or undisclosed trackers."
       breadcrumbs={[{ label: "Privacy Policy" }]}
-      subNav={LEGAL_SUBNAV}
+      subNav={GOVERNANCE_SUBNAV}
     >
       <div className="space-y-6 max-w-4xl">
         <section className="glass-panel rounded-sm p-6 space-y-2.5">

@@ -22,7 +22,7 @@ export default function ResearchGapsPage() {
 
   return (
     <EditorialPageShell
-      eyebrow="Editorial Transparency · Open Research Backlog (Page 37)"
+      eyebrow="Editorial Transparency · Open Research Backlog"
       title="Public Research Gaps"
       subtitle="An honest historical archive discloses what it has not yet verified. Below are publicly approved research gaps requiring primary official gazettes, audited financial statements, Hansard volumes, or LGA-level site records."
       breadcrumbs={[

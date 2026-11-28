@@ -20,7 +20,7 @@ export default function AdminAuditLogPage() {
 
   return (
     <AdminTableTemplate
-      eyebrow="Admin Group B · Immutable Governance Trail (Page 62)"
+      eyebrow="Admin Group B · Immutable Governance Trail"
       title="Administrative Audit Log"
       description="Authorized activity log recording editorial transitions, date-discrepancy flags, contested-record classifications, and publication approvals. Zero credentials or private PII exposed."
       rows={rows}

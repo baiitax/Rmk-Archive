@@ -20,7 +20,7 @@ export default function CorrectionsIndexPage() {
 
   return (
     <EditorialPageShell
-      eyebrow="Editorial Accountability · Public Corrections Log (Page 38)"
+      eyebrow="Editorial Accountability · Public Corrections Log"
       title="Corrections & Historical Clarifications"
       subtitle="Every substantive factual clarification, date-variance adjudication, or financial-attribution correction is logged publicly here. Private editorial drafts and submitter personal data are never exposed."
       breadcrumbs={[

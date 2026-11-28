@@ -23,7 +23,7 @@ export default function AdminUsersPage() {
 
   return (
     <AdminTableTemplate
-      eyebrow="Admin Group F · Governance Accounts (Page 87)"
+      eyebrow="Admin Group F · Governance Accounts"
       title="Manage Users"
       description="Demonstration user directory illustrating separation between Researcher, Editor, and Chief Archivist desks. Production account provisioning occurs via Supabase Auth."
       createHref="/admin/users/new"

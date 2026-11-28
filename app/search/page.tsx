@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function SearchPage() {
   return (
     <EditorialPageShell
-      eyebrow="Cross-Archive Discovery Engine · Page 04"
+      eyebrow="Cross-Archive Discovery Engine"
       title="Search the Complete Legacy Record"
       subtitle="Search by keyword, Kano LGA, policy sector, historical era, or exact Catalog ID (for example RMK-PRJ-2001-001 or RMK-DOC-2023-001)."
       breadcrumbs={[{ label: "Unified Search" }]}

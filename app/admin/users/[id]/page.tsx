@@ -29,7 +29,7 @@ export default async function AdminUserEditorPage({
 
   return (
     <AdminRecordFormTemplate
-      eyebrow={`Admin Group F · ${isNew ? "Invite User" : `Edit ${user!.id}`} (Page 88)`}
+      eyebrow={`Admin Group F · ${isNew ? "Invite User" : `Edit ${user!.id}`}`}
       title={isNew ? "Create / Invite Editorial Account" : `Edit User: ${user!.name}`}
       subtitle="Assign institutional desk and least-privilege editorial role. Never grant publication rights to Research-only accounts."
       backHref="/admin/users"

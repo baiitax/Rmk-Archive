@@ -11,7 +11,7 @@ import type { LgaExplorerEntry } from "@/components/cinematic/InteractiveLGAMap"
 
 export default function HomePage() {
   const eras = archiveRepository.getEras();
-  const projects = archiveRepository.getProjects();
+  const featuredDossiers = archiveRepository.getFeaturedDossiers();
   const documents = archiveRepository.getDocuments();
   const metrics = archiveRepository.getArchiveMetrics();
   const sectorStats = archiveRepository
@@ -21,6 +21,7 @@ export default function HomePage() {
       name: s.meta.name,
       description: s.meta.description,
       projectCount: s.recordCount,
+      secondaryCount: s.secondaryCount,
       verifiedCount: s.projects.filter(
         (p) => p.verificationStatus === "Verified"
       ).length,
@@ -37,7 +38,7 @@ export default function HomePage() {
     sourceCount: archiveRepository.getEraSourceCount(era.id),
   }));
 
-  const projectEntries = projects.map((project) => ({
+  const projectEntries = featuredDossiers.map((project) => ({
     project,
     photo: getCuratedPhotoForProject(project.id),
   }));

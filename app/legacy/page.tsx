@@ -7,34 +7,40 @@ import { ProjectsRegisterExperience } from "@/components/legacy/ProjectsRegister
 import { ProjectArchiveSkeleton } from "@/components/loading/ArchiveSkeletons";
 
 export const metadata: Metadata = {
-  title: "Legacy & Public Impact Database — 247-Record Master Project Register",
+  title: "Legacy & Public Impact Database — Canonical Project Register",
   description:
-    "Explore the Kwankwaso Historical Project, Programme & Public Activity Register (247 rows across 46 categories and all 44 Kano LGAs, 1999–2003 & 2011–2015) alongside 12 deep-dive archival project dossiers.",
+    "Explore all 234 canonical projects, programmes, and public activities across 19 active controlled sectors, all 44 Kano LGAs, Administration A (1999–2003), Administration B (2011–2015), and Federal Ministry of Defence (2003–2007).",
+  alternates: { canonical: "/legacy" },
 };
 
 export default function LegacyPage() {
-  const projects = archiveRepository.getProjects();
+  const featuredDossiers = archiveRepository.getFeaturedDossiers();
   const eras = archiveRepository.getEras();
+  const metrics = archiveRepository.getArchiveMetrics();
 
   return (
     <EditorialPageShell
-      eyebrow="Historical Project, Programme & Public Activity Register · Page 18"
+      eyebrow="Historical Project, Programme & Public Activity Register"
       title="Legacy & Public Impact Database"
-      subtitle="Search, filter, and audit all 247 master register entries across Administration A (1999–2003) and Administration B (2011–2015), all 44 Kano State LGAs, 16 flagship programmes, 14 non-additive financial items, quality control audits, and 12 curated deep-dive dossiers."
+      subtitle={`Search, filter, and audit all ${metrics.publishedProjectsCount} canonical public records (${metrics.individualProjectsCount} individual projects, ${metrics.programmesCount} programmes, ${metrics.policyActivitiesCount} policy & institutional activities) across ${metrics.activeSectorsCount} active controlled sectors, all 44 Kano State LGAs, and ${metrics.deepDiveDossiersCount} flagship dossiers.`}
       breadcrumbs={[{ label: "Legacy Database" }]}
       heroImageSrc="/images/archive/yumsuk-kano-2024.jpg"
       heroImagePosition="50% 45%"
       subNav={[
-        { label: "Projects Register (247)", href: "/legacy", active: true },
+        {
+          label: `Canonical Register (${metrics.publishedProjectsCount})`,
+          href: "/legacy",
+          active: true,
+        },
         { label: "44-LGA Matrix", href: "/legacy?tab=lgas" },
-        { label: "17 Sectors", href: "/sectors" },
+        { label: `${metrics.activeSectorsCount} Sectors`, href: "/sectors" },
         { label: "Kano 44 LGAs", href: "/locations" },
         { label: "7-Stage Lifecycle", href: "/project-lifecycle" },
       ]}
     >
       <Suspense fallback={<ProjectArchiveSkeleton />}>
         <ProjectsRegisterExperience
-          projects={projects}
+          projects={featuredDossiers}
           eras={eras}
           dataset={MASTER_PROJECT_REGISTER}
         />

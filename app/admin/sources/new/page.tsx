@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function AdminNewSourcePage() {
   return (
     <AdminRecordFormTemplate
-      eyebrow="Admin Group D · New Master Source (Page 80)"
+      eyebrow="Admin Group D · New Master Source"
       title="Create Source Record"
       subtitle="Register an authoritative source with explicit Six-Tier classification and independence evaluation."
       backHref="/admin/sources"

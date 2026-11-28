@@ -26,7 +26,7 @@ export default async function AdminEditEraPage({
 
   return (
     <AdminRecordFormTemplate
-      eyebrow={`Admin Group C · Edit Era (${era.catalogId}) (Page 65)`}
+      eyebrow={`Admin Group C · Edit Era (${era.catalogId})`}
       title={`Edit: ${era.title}`}
       subtitle={`Canonical slug: /eras/${era.slug} · Currently ${era.citations.length} source citations linked.`}
       backHref="/admin/eras"

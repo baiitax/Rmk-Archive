@@ -12,10 +12,10 @@ import {
 import { INITIAL_SUBMISSIONS } from "@/data/admin/submissions";
 
 describe("Complete Website Page Architecture & Repository Integrity (Master Prompt 03)", () => {
-  it("provides unique URL-safe slugs for all 17 sectors and 48 locations (44 Kano LGAs + 4 scopes)", () => {
-    expect(SECTOR_TAXONOMY).toHaveLength(17);
+  it("provides unique URL-safe slugs for all 19 active controlled sectors and 49 locations (44 Kano LGAs + 5 scopes)", () => {
+    expect(SECTOR_TAXONOMY).toHaveLength(19);
     const sectorSlugs = new Set(SECTOR_TAXONOMY.map((s) => s.slug));
-    expect(sectorSlugs.size).toBe(17);
+    expect(sectorSlugs.size).toBe(19);
     for (const s of SECTOR_TAXONOMY) {
       expect(getSectorBySlug(s.slug)?.name).toBe(s.name);
     }
@@ -50,7 +50,7 @@ describe("Complete Website Page Architecture & Repository Integrity (Master Prom
     expect(postOffice?.isFormalPublicOffice).toBe(false);
 
     const events = archiveRepository.getTimelineEvents();
-    expect(events.length).toBeGreaterThanOrEqual(18);
+    expect(events.length).toBeGreaterThanOrEqual(17);
     const firstEvent = events[0];
     expect(firstEvent).toBeDefined();
     expect(archiveRepository.getTimelineEventById(firstEvent!.id)?.catalogId).toBe(

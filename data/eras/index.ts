@@ -230,21 +230,21 @@ export const ARCHIVE_ERAS: EraChapter[] = [
     institution: "Government of Kano State (Fourth Republic)",
     scope: "Kano State",
     shortDescription:
-      "First civilian governorship of Kano State in Nigeria's Fourth Republic (PDP), marked by the founding of Kano's first state university in Wudil, Sharia legal reform in 2000, and defeat in the 2003 re-election poll.",
+      "First civilian governorship of Kano State in Nigeria's Fourth Republic (PDP), marked by the founding of Kano's first state university in Wudil, post-military fiscal and infrastructure rebuilding, and the 2003 gubernatorial contest.",
     shortDescriptionHa:
-      "Zangon farko na mulkin farar hula a Jihar Kano a Jamhuriya ta Hudu (PDP), wanda ya hada da kafa Jami'ar Kimiyya da Fasaha ta Wudil da tsarin Shari'a a shekarar 2000.",
+      "Zangon farko na mulkin farar hula a Jihar Kano a Jamhuriya ta Hudu (PDP), wanda ya hada da kafa Jami'ar Kimiyya da Fasaha ta Wudil da gyaran kayayyakin more rayuwa.",
     historicalBackground:
       "With Nigeria's transition to the Fourth Republic in 1999, Kwankwaso won the Peoples Democratic Party (PDP) gubernatorial ticket and the general election to succeed Military Administrator Col. Aminu Isa Kontagora, taking office on 29 May 1999 with Abdullahi Umar Ganduje as Deputy Governor.",
     politicalAndInstitutionalContext:
-      "The 1999–2003 administration navigated post-military fiscal rebuilding, major socio-religious pressures culminating in the formal declaration of Sharia implementation (June 2000) and signing of the Sharia Penal Code Bill (November 2000), and deepening factional splits within Kano PDP alongside opposition over his political alignment with President Olusegun Obasanjo. Institutional milestones included founding Kano University of Technology (later KUST, now ADUSTECH) at Wudil in 2001 and providing state facilities supporting the establishment of the Nigerian Law School's Kano Campus at Bagauda. Kwankwaso lost the April 2003 governorship election to Ibrahim Shekarau (ANPP).",
+      "The 1999–2003 administration navigated post-military fiscal rebuilding, rehabilitation of public schools, hospitals, roads, and regional waterworks, and deepening factional splits within Kano PDP alongside opposition over his political alignment with President Olusegun Obasanjo. Institutional milestones included founding Kano University of Technology (later KUST, now ADUSTECH) at Wudil in 2001 and providing state facilities supporting the establishment of the Nigerian Law School's Kano Campus at Bagauda. Kwankwaso lost the April 2003 governorship election to Ibrahim Shekarau (ANPP).",
     legislativeOrPolicyHighlights: [
       "Establishment of Kano University of Science and Technology (initially Kano University of Technology), Wudil in 2001 — Kano State's first state-owned university.",
-      "Public declaration of Sharia implementation (21 June 2000) and signing of the Kano State Sharia Penal Code Bill (28 November 2000) amid intense civic and clerical debate.",
+      "Rehabilitation of secondary schools, regional water supply schemes (Challawa, Wudil, Watari), specialist hospitals, and metropolitan/LGA roads across Kano State.",
       "Support and property allocation facilitating the establishment of the Nigerian Law School Kano Campus at Bagauda (2001; exact handover deed pending primary verification).",
       "Post-tenure scrutiny: Succeeding Shekarau administration constituted the Justice Ahmed Badamasi Commission of Inquiry (March 2004), resulting in a November 2004 Government White Paper indictment.",
     ],
     researchGaps: [
-      "Official Kano State Gazettes for the 2000 Sharia Penal Code Law, Sharia Courts Law, and KUST Wudil enabling statute.",
+      "Official Kano State enabling statute and capital disbursement schedules for KUST Wudil (2000–2001).",
       "Kano State Approved Budgets and Auditor-General reports for fiscal years 1999–2003.",
       "Primary INEC official returns for the 1999 and 2003 Kano State gubernatorial elections.",
       "Full certified text of the November 2004 Justice Ahmed Badamasi Commission Report and subsequent judicial review proceedings.",
@@ -264,13 +264,7 @@ export const ARCHIVE_ERAS: EraChapter[] = [
         sourceId: "src-eisa-2012",
         directlySupportsClaim: true,
         isIndependent: true,
-        claimScope: "Academic context on 1999–2000 northern Sharia adoption in Kano and electoral dynamics",
-      },
-      {
-        sourceId: "src-gamji-sharia-kano",
-        directlySupportsClaim: true,
-        isIndependent: true,
-        claimScope: "Statutory chronology of Kano Sharia declaration (21 June 2000) and Penal Code Bill assent (28 Nov 2000)",
+        claimScope: "Academic context on Fourth Republic electoral dynamics in Kano State (1999–2011)",
       },
       {
         sourceId: "src-wikipedia-rmk",
@@ -592,7 +586,7 @@ export const ARCHIVE_ERAS: EraChapter[] = [
       precision: "unknown",
     },
     dateValidationNote:
-      "INSTITUTIONAL CLASSIFICATION NOTICE: This section documents non-office public, political, civic, and legal developments following the conclusion of Senator Kwankwaso's 8th National Assembly term in June 2019. It is explicitly NOT classified as a formal constitutional or appointed public office.",
+      "INSTITUTIONAL CLASSIFICATION NOTICE: This section documents non-office public, political, and civic developments following the conclusion of Senator Kwankwaso's 8th National Assembly term in June 2019. It is explicitly NOT classified as a formal constitutional or appointed public office.",
     officialPosition: "Non-Office Public & Political Leadership (Not a Formal Public Office)",
     officialPositionHa: "Jagorancin Siyasa da Al'umma (Ba Mukamin Gwamnati Ba Ne)",
     institution: "New Nigeria Peoples Party (NNPP) / Kwankwasiyya Movement / Civic Engagement",

@@ -319,7 +319,9 @@ export function RegisterMasterTab({
                 {
                   id: "ADMIN_A",
                   label: "Admin A (1999–2003)",
-                  count: 107,
+                  count: dataset.masterRegister.filter(
+                    (r) => r.administrationCode === "ADMIN_A"
+                  ).length,
                 },
                 {
                   id: "ADMIN_B",
@@ -413,7 +415,7 @@ export function RegisterMasterTab({
               htmlFor="register-search"
               className="block text-[11px] font-mono uppercase tracking-wider text-slate-archival mb-1"
             >
-              Search 247 Projects, Catalog IDs, LGAs, Notes
+              Search {dataset.masterRegister.length} Register Rows, Catalog IDs, Sectors, LGAs &amp; Notes
             </label>
             <div className="relative">
               <Search
@@ -534,7 +536,8 @@ export function RegisterMasterTab({
                 className="rounded-sm border-ink/30 text-crimson-deep focus:ring-crimson-deep"
               />
               <span>
-                Deduplicate (exclude 12 Admin B cross-category references → 235
+                Deduplicate (exclude 12 Admin B cross-category references →{" "}
+                {dataset.masterRegister.filter((r) => !r.isCrossReference).length}
                 unique)
               </span>
             </label>
@@ -1154,7 +1157,7 @@ export function RegisterMasterTab({
                   <span className="font-mono">
                     {inspectedRecord.crossReferenceCategory}
                   </span>{" "}
-                  and is excluded from the deduplicated 235-record count so
+                  and is excluded from the deduplicated Kano register count so
                   projects and budgets are never double-counted.
                 </p>
               </div>

@@ -19,7 +19,7 @@ export default async function ContributeSuccessPage({
 
   return (
     <EditorialPageShell
-      eyebrow="Participation Intake · Confirmation (Page 41)"
+      eyebrow="Participation Intake · Confirmation"
       title="Submission Received for Editorial Review"
       breadcrumbs={[
         { label: "Submit Historical Evidence", href: "/contribute" },

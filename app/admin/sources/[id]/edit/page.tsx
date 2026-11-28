@@ -25,7 +25,7 @@ export default async function AdminEditSourcePage({
 
   return (
     <AdminRecordFormTemplate
-      eyebrow={`Admin Group D · Edit Source (${src.catalogId}) (Page 81)`}
+      eyebrow={`Admin Group D · Edit Source (${src.catalogId})`}
       title={`Edit: ${src.title}`}
       subtitle={`${src.institution} · Tier ${src.sourceTier} · ${src.sourceCategory}`}
       backHref="/admin/sources"

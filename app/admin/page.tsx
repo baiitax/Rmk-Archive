@@ -56,12 +56,12 @@ export default function AdminPage() {
 
   return (
     <div className="space-y-8">
-      {/* Live System Dashboard Metrics Strip (Page 58) */}
+      {/* Live System Dashboard Metrics Strip */}
       <section aria-label="Live archival repository metrics" className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-widest text-crimson-deep font-semibold">
-              Admin Group B · Overview Dashboard (Page 58)
+              Admin Group B · Overview Dashboard
             </p>
             <h1 className="font-serif text-2xl sm:text-3xl font-bold text-ink">
               Archival Operations &amp; Editorial Overview

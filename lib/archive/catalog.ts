@@ -7,9 +7,10 @@ import type { CatalogEntityPrefix } from "@/types/archive";
  * - RMK-ERA-001
  * - RMK-TML-1992-001
  * - RMK-PRJ-1999-001
+ * - RMK-A-CAT-01-01 / RMK-B-CAT-23-04 (Master Project Register canonical IDs)
  * - RMK-DOC-2015-001
  * - RMK-SRC-0001
- * - RMK-CNT-001
+ * - RMK-CNT-002
  * - RMK-MED-0001
  * - RMK-BKL-001
  *
@@ -17,7 +18,7 @@ import type { CatalogEntityPrefix } from "@/types/archive";
  */
 
 export const CATALOG_ID_REGEX =
-  /^RMK-(ERA|TML|PRJ|DOC|SRC|CNT|MED|BKL)-(?:(?:\d{4}|UNDATED)-)?\d{3,4}$/;
+  /^RMK-(?:(?:ERA|TML|PRJ|DOC|SRC|CNT|MED|BKL)-(?:(?:\d{4}|UNDATED)-)?\d{3,4}|[AB]-CAT-\d{2}-\d{2})$/;
 
 export function isValidCatalogId(catalogId: string): boolean {
   return CATALOG_ID_REGEX.test(catalogId);

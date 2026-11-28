@@ -14,7 +14,7 @@ export default function AdminCreateLegacyProjectPage() {
 
   return (
     <AdminRecordFormTemplate
-      eyebrow="Admin Group C · New Legacy Project (Page 70)"
+      eyebrow="Admin Group C · New Legacy Project"
       title="Create Public Project Record"
       subtitle="Enter verifiable project identification, administration attribution, controlled sector, and official LGA/scope classification."
       backHref="/admin/legacy"

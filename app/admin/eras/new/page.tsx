@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function AdminCreateEraPage() {
   return (
     <AdminRecordFormTemplate
-      eyebrow="Admin Group C · New Era Chapter (Page 64)"
+      eyebrow="Admin Group C · New Era Chapter"
       title="Create Historical Era Chapter"
       subtitle="Draft a new era chapter adhering to strict date precision and formal-office classification rules."
       backHref="/admin/eras"

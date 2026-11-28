@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function AdminSettingsPage() {
   return (
     <AdminRecordFormTemplate
-      eyebrow="Admin Group F · Platform Configuration (Page 90)"
+      eyebrow="Admin Group F · Platform Configuration"
       title="Archive Settings"
       subtitle="Institutional display metadata, citation defaults, bilingual interface behavior, and editorial safety switches."
       backHref="/admin"

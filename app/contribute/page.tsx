@@ -15,7 +15,7 @@ export default function ContributePage() {
 
   return (
     <EditorialPageShell
-      eyebrow="Public & Scholarly Participation · Intake Portal (Page 40)"
+      eyebrow="Public & Scholarly Participation · Intake Portal"
       title="Submit Historical Evidence or a Correction"
       subtitle="Contribute bibliographic leads to Kano State Official Gazettes, National Assembly Hansard, audited treasury statements, rights-cleared photographs, or documented corrections. Every submission enters independent editorial review."
       breadcrumbs={[{ label: "Submit Historical Evidence" }]}

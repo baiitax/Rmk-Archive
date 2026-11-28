@@ -13,7 +13,7 @@ export default function AdminCreateTimelineEventPage() {
 
   return (
     <AdminRecordFormTemplate
-      eyebrow="Admin Group C · New Timeline Event (Page 67)"
+      eyebrow="Admin Group C · New Timeline Event"
       title="Create Chronological Timeline Event"
       subtitle="Record a dated historical event preserving exact source date precision."
       backHref="/admin/timeline"

@@ -16,7 +16,7 @@ export default function SpeechesIndexPage() {
 
   return (
     <EditorialPageShell
-      eyebrow="Digital Library · Oral History & Public Statements (Page 28)"
+      eyebrow="Digital Library · Oral History & Public Statements"
       title="Speeches & Public Statements"
       subtitle="Curated archival records of formal policy lectures, broadcast interviews, and documented public remarks. All records preserve original language provenance and distinguish official transcripts from editorial summaries."
       breadcrumbs={[

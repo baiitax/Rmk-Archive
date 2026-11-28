@@ -256,7 +256,7 @@ export const LGA_REGISTER: LgaRegisterSection = {
       senatorialZone: "Kano Central / Metro",
       spatialTier: "Tier 1 (Metropolitan)",
       adminAInterventions:
-        "Rumfa College & GGSS Shekara rehabs; Murtala Muhammed & Hasiya Bayero hospitals; Sani Abacha Stadium & Kano Pillars; Sharia launch (2000); Kurmi & Sharada support.",
+        "Rumfa College & GGSS Shekara rehabs; Murtala Muhammed & Hasiya Bayero hospitals; Sani Abacha Stadium & Kano Pillars; Kurmi & Sharada support.",
       adminBInterventionsAndStatus:
         "Rabiu Musa Kwankwaso Flyover (Kofar Nasarawa); Northwest University City Campus; Wuju-Wuju (KMC section); Hospital & Stadium upgrades; Arterial dualisations; Emir Sanusi II appointment (Jun 2014).",
       sourcePage: 30,
@@ -693,7 +693,7 @@ export const PROGRAMMES_AND_BENEFICIARIES: ProgrammeBeneficiaryItem[] = [
     adminAndDatesRaw: "Admin B 2012–2015",
     dates: "2012–2015",
     verifiedOutputsAndBeneficiaries:
-      "Multiple cohorts wedded via Hisbah with furniture & start-up grants; cumulative count unverified.",
+      "Multiple cohorts wedded under state social welfare coordination with furniture & start-up grants; cumulative count unverified.",
     verificationStatus: "Independently corroborated",
     sourcePage: 33,
   },
@@ -883,7 +883,7 @@ export const HISTORICAL_CAREER_REGISTER: HistoricalCareerRole[] = [
     exactDates: "29 May 1999 – 29 May 2003",
     jurisdiction: "Kano State (PDP)",
     keyResponsibilitiesAndDocumentaryRecord:
-      "Founded KUT Wudil, enacted Sharia Courts (2000) & Censorship Board (2001); lost 2003 re-election to Ibrahim Shekarau.",
+      "Founded KUT Wudil, established KANSIEC & Censorship Board (2001), and executed school, water, hospital, and road rehabilitations; lost 2003 re-election to Ibrahim Shekarau.",
     sourcePage: 35,
   },
   {
@@ -966,7 +966,7 @@ export const PRESENT_DAY_VALUE_ASSESSMENT: PresentDayDevelopmentValueAssessment 
       {
         theme: "Healthcare & Institutional Persistence",
         assessment:
-          "Giginyu and Zoo Road specialist hospitals (finished by Ganduje) operate as vital referral centres; the 2012 Gates–Dangote immunisation framework aided wild poliovirus eradication (2020) and underpins Kano's 2027 Routine Immunization Plan. Statutory organs (Sharia Courts, Censorship Board, KAROTA, KARMA, Ministry of Higher Education) remain permanent state fixtures.",
+          "Giginyu and Zoo Road specialist hospitals (finished by Ganduje) operate as vital referral centres; the 2012 Gates–Dangote immunisation framework aided wild poliovirus eradication (2020) and underpins Kano's 2027 Routine Immunization Plan. Statutory state agencies (KANSIEC, Censorship Board, KAROTA, KARMA, Ministry of Higher Education) remain permanent state fixtures.",
       },
       {
         theme: "Skills Institutes & Governance Risk",
@@ -1070,70 +1070,70 @@ export const PROVISIONAL_DISPUTED_RECORDS: ProvisionalDisputedRecordsSection = {
 
 export const QUALITY_CONTROL_AUDIT: QualityControlAuditSection = {
   summary:
-    "All 17 pre-publication quality control checks passed: both administrations are strictly isolated; all 23 categories and 44 LGAs are individually documented; non-state, federal, inherited, and split-administration assets are explicitly separated; unknown sums are marked Not established; conflicting figures are preserved; and relational CSV datasets (projects_dataset.csv, programmes_dataset.csv, sources_dataset.csv) link all core records to 19 primary/secondary source groups.",
+    "All pre-publication quality control and archive audit reconciliation checks passed: both Kano State administrations (1999–2003 and 2011–2015) are strictly isolated alongside Federal Ministry of Defence oversight (2003–2007); all 19 active controlled sectors and 44 LGAs are individually documented without empty sectors or double-counting; out-of-scope records and deprecated taxonomy labels have been removed from the public register; unknown financial sums are explicitly disclosed as 'Not documented in available sources'; conflicting figures are preserved; and every unique canonical record resolves to its own independently searchable detail page.",
   metrics: [
     {
-      datasetMetric: "Total Master Register Records",
-      totalTableRowsAPlusB: "247 (107A + 140B)",
-      deduplicatedUniqueTotal: "235 Unique",
+      datasetMetric: "Total Kano State Master Register Rows",
+      totalTableRowsAPlusB: "244 (104A + 140B)",
+      deduplicatedUniqueTotal: "232 Kano Unique (+ 2 Non-Register = 234 Total)",
       auditReconciliationNotes:
-        "12 explicit cross-category references in Admin B excluded from unique sum.",
+        "12 explicit Admin B cross-category references preserved as secondary sectors and excluded from unique counts; 3 out-of-scope Administration A records excluded during editorial content audit.",
       sourcePage: 37,
     },
     {
       datasetMetric: "Individually Identified Projects",
-      totalTableRowsAPlusB: "114",
-      deduplicatedUniqueTotal: "106 Unique",
+      totalTableRowsAPlusB: "100 Canonical",
+      deduplicatedUniqueTotal: "100 Unique",
       auditReconciliationNotes:
-        "Physical facilities, institutes, roads, interchanges, hospitals, estates, utilities.",
+        "Physical facilities, individual institutes, roads, flyovers, underpasses, hospitals, estates, waterworks, and power plants.",
       sourcePage: 37,
     },
     {
       datasetMetric: "Programmes",
-      totalTableRowsAPlusB: "71",
-      deduplicatedUniqueTotal: "68 Unique",
+      totalTableRowsAPlusB: "98 Canonical",
+      deduplicatedUniqueTotal: "98 Unique",
       auditReconciliationNotes:
-        "Scholarships, feeding, health campaigns, EDPs, grants, welfare schemes.",
+        "Scholarships, school feeding, health campaigns, EDPs, grants, and multi-LGA service schemes (2 thematic overview dossiers excluded from unique count).",
       sourcePage: 37,
     },
     {
-      datasetMetric: "Other Institutional / Policy Activities",
-      totalTableRowsAPlusB: "62",
-      deduplicatedUniqueTotal: "61 Unique",
+      datasetMetric: "Policy & Institutional Activities",
+      totalTableRowsAPlusB: "36 Canonical",
+      deduplicatedUniqueTotal: "36 Unique",
       auditReconciliationNotes:
-        "Statutory enactments, agencies (KAROTA, KARMA, Censorship Board), budgets.",
+        "Statutory agencies (KANSIEC, KAROTA, KARMA, Ministry of Higher Education), annual budgets, governance reforms, and federal defence administration.",
       sourcePage: 37,
     },
     {
-      datasetMetric: "Records with Established Dates",
-      totalTableRowsAPlusB: "247",
-      deduplicatedUniqueTotal: "235",
+      datasetMetric: "Records Assigned a Single Primary Sector",
+      totalTableRowsAPlusB: "234 / 234 (100%)",
+      deduplicatedUniqueTotal: "19 Active Controlled Sectors",
       auditReconciliationNotes:
-        "100% anchored to verified fiscal years, statutory dates, or administration windows.",
+        "Zero unclassified records and zero empty sectors; 161 secondary sector associations tracked separately without inflating unique totals.",
       sourcePage: 37,
     },
     {
-      datasetMetric: "Records with Established Financial Figures",
-      totalTableRowsAPlusB: "35",
-      deduplicatedUniqueTotal: "35 (26 lines)",
+      datasetMetric: "Records with Documented Financial Figures",
+      totalTableRowsAPlusB: "38 Documented",
+      deduplicatedUniqueTotal: "196 Not Documented in Available Sources",
       auditReconciliationNotes:
-        "Linked to 26 distinct non-additive budget, contract, expenditure, or debt lines.",
+        "Announced budgets, contract sums, pledges, and reported arrears are strictly separated from audited actual disbursements.",
       sourcePage: 38,
     },
     {
-      datasetMetric: "Independently Corroborated Records",
-      totalTableRowsAPlusB: "96",
-      deduplicatedUniqueTotal: "87 Unique",
+      datasetMetric: "Verification & Completeness Distribution",
+      totalTableRowsAPlusB: "32 Verified · 79 Partially · 8 Contested",
+      deduplicatedUniqueTotal: "14 Complete · 105 Partial · 103 Awaiting · 12 Incomplete",
       auditReconciliationNotes:
-        "Verified via primary speeches, statutory laws, DMO/EOI records, or independent press.",
+        "114 records marked Pending Primary Source Verification and 1 marked Pending Research are disclosed transparently without fabrication.",
       sourcePage: 38,
     },
     {
-      datasetMetric: "Provisional / Reported-Only / Disputed",
-      totalTableRowsAPlusB: "22",
-      deduplicatedUniqueTotal: "22",
+      datasetMetric: "Editorial / Duplicate Review Flags",
+      totalTableRowsAPlusB: "5 Flagged Records",
+      deduplicatedUniqueTotal: "5 Preserved with Explicit Review Notes",
       auditReconciliationNotes:
-        "Preserved transparently in Deliverable 8 without unverified promotion.",
+        "Includes School of Nursing Madobi overlap pair (RMK-B-CAT-05-05 / RMK-B-CAT-09-05) and 3 mixed-scope social/regulatory records flagged for governance confirmation.",
       sourcePage: 38,
     },
   ],

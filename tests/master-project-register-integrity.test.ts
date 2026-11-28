@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LEGACY_PROJECTS } from "@/data/legacy";
+import { ALL_PROJECT_DETAIL_RECORDS } from "@/data/legacy/canonical-projects";
 import { KANO_44_LGAS } from "@/data/kano-lgas";
 import {
   MASTER_PROJECT_REGISTER,
@@ -25,7 +25,7 @@ describe("Master Project Register Dataset Integrity", () => {
     const adminBRows = MASTER_REGISTER_RECORDS.filter(
       (r) => r.administrationCode === "ADMIN_B"
     );
-    expect(adminARows).toHaveLength(107);
+    expect(adminARows).toHaveLength(104);
     expect(adminBRows).toHaveLength(140);
 
     const crossRefs = MASTER_REGISTER_RECORDS.filter((r) => r.isCrossReference);
@@ -100,17 +100,21 @@ describe("Master Project Register Dataset Integrity", () => {
     expect(serialized).not.toContain("http://M.Sc");
   });
 
-  it("only cross-links to valid existing curated deep-dive dossiers", () => {
-    const validDossierIds = new Set(LEGACY_PROJECTS.map((p) => p.id));
+  it("links every single Master Register row to a valid routable canonical /legacy/[id] detail page", () => {
+    const validDetailIds = new Set(ALL_PROJECT_DETAIL_RECORDS.map((p) => p.id));
     const validCatalogIds = new Set(
       MASTER_REGISTER_RECORDS.map((r) => r.catalogId)
     );
 
-    for (const [catalogId, dossierId] of Object.entries(
+    expect(Object.keys(REGISTER_TO_DOSSIER_LINKS)).toHaveLength(
+      MASTER_REGISTER_RECORDS.length
+    );
+
+    for (const [catalogId, detailId] of Object.entries(
       REGISTER_TO_DOSSIER_LINKS
     )) {
       expect(validCatalogIds.has(catalogId)).toBe(true);
-      expect(validDossierIds.has(dossierId)).toBe(true);
+      expect(validDetailIds.has(detailId)).toBe(true);
     }
   });
 });

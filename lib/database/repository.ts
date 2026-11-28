@@ -1,5 +1,13 @@
 import { ARCHIVE_ERAS } from "@/data/eras";
 import { TIMELINE_EVENTS } from "@/data/timeline";
+import {
+  ALL_PROJECT_DETAIL_RECORDS,
+  CANONICAL_PROJECTS,
+  THEMATIC_DOSSIER_OVERVIEWS,
+  getCanonicalArchiveBreakdown,
+  getCanonicalProjectByIdOrCatalogId,
+  getSectorReconciliationMatrix,
+} from "@/data/legacy/canonical-projects";
 import { LEGACY_PROJECTS } from "@/data/legacy";
 import { ARCHIVE_DOCUMENTS } from "@/data/documents";
 import { ARCHIVE_SOURCES } from "@/data/sources";
@@ -25,14 +33,19 @@ import {
 import type {
   ArchiveDocument,
   ArchiveMetrics,
+  CompletenessStatus,
   ContestedRecord,
   EraChapter,
   GeographicScope,
   LegacyProject,
   MediaAsset,
+  ProjectAdministrationCode,
   ProjectLifecycleStage,
+  ProjectLifecycleStatus,
+  ProjectRecordType,
   ProjectSector,
   ResearchBacklogItem,
+  SectorReconciliationRow,
   SourceCategory,
   SourceRecord,
   SourceTier,
@@ -44,9 +57,14 @@ import type {
 export interface LegacyProjectQuery {
   q?: string;
   eraId?: string;
+  administrationCode?: ProjectAdministrationCode | "ALL";
   sector?: ProjectSector | "ALL";
+  includeSecondarySector?: boolean;
+  recordType?: ProjectRecordType | "ALL";
   lga?: string;
   lifecycleStage?: ProjectLifecycleStage | "ALL";
+  lifecycleStatus?: ProjectLifecycleStatus | "ALL";
+  completenessStatus?: CompletenessStatus | "ALL";
   verificationStatus?: VerificationStatus | "ALL";
   sort?: "chronological_asc" | "chronological_desc" | "title_asc" | "catalog_asc";
   page?: number;
@@ -79,12 +97,28 @@ export interface DocumentQuery {
   verificationStatus?: VerificationStatus | "ALL";
 }
 
+function extractSortYear(project: LegacyProject): number {
+  const iso =
+    project.chronology.commencementDate?.isoStart ??
+    project.chronology.approvalDate?.isoStart ??
+    project.chronology.announcementDate?.isoStart ??
+    project.chronology.commissioningDate?.isoStart;
+  if (iso) {
+    const parsed = parseInt(iso.slice(0, 4), 10);
+    if (!Number.isNaN(parsed)) return parsed;
+  }
+  if (project.administrationCode === "ADMIN_A") return 1999;
+  if (project.administrationCode === "FEDERAL_MOD") return 2003;
+  return 2011;
+}
+
 /**
- * Modular Archive Repository Abstraction (Section 6.2)
+ * Modular Archive Repository Abstraction
  *
- * Currently serves the verified local TypeScript development repository.
- * Designed so Supabase PostgreSQL queries can replace the backing provider
- * without restructuring UI components or route handlers.
+ * Serves the verified, audited canonical archive registry (234 unique canonical
+ * projects/programmes/activities + 2 thematic overview dossiers excluded from
+ * unique counts). Designed so Supabase PostgreSQL queries can replace the
+ * backing provider without restructuring UI components or route handlers.
  */
 export const archiveRepository = {
   getProviderMode(): "local" | "supabase" {
@@ -174,14 +208,62 @@ export const archiveRepository = {
     );
   },
 
+  /**
+   * Returns all 234 unique published canonical projects, programmes, and
+   * policy/institutional activities (thematic overview dossiers excluded from
+   * unique counts to prevent double-counting).
+   */
   getProjects(): LegacyProject[] {
-    return LEGACY_PROJECTS.filter((prj) => prj.workflowState === "Published");
+    return CANONICAL_PROJECTS.filter(
+      (prj) =>
+        prj.workflowState === "Published" &&
+        prj.publicationStatus !== "Excluded from public archive"
+    );
+  },
+
+  /**
+   * Returns the 12 curated deep-dive dossiers (including the 2 thematic
+   * multi-project overviews) for flagship featured displays.
+   */
+  getFeaturedDossiers(): LegacyProject[] {
+    const ids = new Set(LEGACY_PROJECTS.map((p) => p.id));
+    return ALL_PROJECT_DETAIL_RECORDS.filter(
+      (p) => ids.has(p.id) && p.workflowState === "Published"
+    );
+  },
+
+  /**
+   * Returns the 2 thematic multi-project overview dossiers (excluded from unique counts).
+   */
+  getThematicOverviewDossiers(): LegacyProject[] {
+    return THEMATIC_DOSSIER_OVERVIEWS.filter(
+      (p) => p.workflowState === "Published"
+    );
+  },
+
+  /**
+   * Returns all 236 routable `/legacy/[id]` records (234 unique canonical + 2 thematic overviews).
+   */
+  getAllRoutableProjects(): LegacyProject[] {
+    return ALL_PROJECT_DETAIL_RECORDS.filter(
+      (prj) =>
+        prj.workflowState === "Published" &&
+        prj.publicationStatus !== "Excluded from public archive"
+    );
   },
 
   getProjectById(idOrCatalogId: string): LegacyProject | undefined {
-    return this.getProjects().find(
-      (prj) => prj.id === idOrCatalogId || prj.catalogId === idOrCatalogId
-    );
+    const found = getCanonicalProjectByIdOrCatalogId(idOrCatalogId);
+    if (!found || found.workflowState !== "Published") return undefined;
+    return found;
+  },
+
+  getSectorReconciliation(): SectorReconciliationRow[] {
+    return getSectorReconciliationMatrix();
+  },
+
+  getCanonicalBreakdown() {
+    return getCanonicalArchiveBreakdown();
   },
 
   queryProjects(query: LegacyProjectQuery = {}): PaginatedResult<LegacyProject> {
@@ -190,15 +272,41 @@ export const archiveRepository = {
     if (query.eraId && query.eraId !== "ALL") {
       items = items.filter((p) => p.eraId === query.eraId);
     }
+    if (query.administrationCode && query.administrationCode !== "ALL") {
+      items = items.filter(
+        (p) => p.administrationCode === query.administrationCode
+      );
+    }
     if (query.sector && query.sector !== "ALL") {
-      items = items.filter((p) => p.sector === query.sector);
+      items = items.filter((p) =>
+        query.includeSecondarySector
+          ? p.sector === query.sector ||
+            (p.secondarySectors ?? []).includes(query.sector as ProjectSector)
+          : p.sector === query.sector
+      );
+    }
+    if (query.recordType && query.recordType !== "ALL") {
+      items = items.filter((p) => p.recordType === query.recordType);
     }
     if (query.lga && query.lga !== "ALL") {
-      items = items.filter((p) => p.lga === query.lga);
+      const target = query.lga.trim().toLowerCase();
+      items = items.filter(
+        (p) =>
+          p.lga.toLowerCase() === target ||
+          (p.lgas ?? []).some((l) => l.toLowerCase() === target)
+      );
     }
     if (query.lifecycleStage && query.lifecycleStage !== "ALL") {
       items = items.filter((p) =>
         p.lifecycleEvents.some((lc) => lc.stage === query.lifecycleStage)
+      );
+    }
+    if (query.lifecycleStatus && query.lifecycleStatus !== "ALL") {
+      items = items.filter((p) => p.lifecycleStatus === query.lifecycleStatus);
+    }
+    if (query.completenessStatus && query.completenessStatus !== "ALL") {
+      items = items.filter(
+        (p) => p.completeness?.status === query.completenessStatus
       );
     }
     if (query.verificationStatus && query.verificationStatus !== "ALL") {
@@ -210,12 +318,18 @@ export const archiveRepository = {
         [
           p.title,
           p.titleHa ?? "",
+          ...(p.alternativeNames ?? []),
           p.catalogId,
+          p.registerCatalogId ?? "",
           p.shortSummary,
           p.sector,
+          ...(p.secondarySectors ?? []),
+          p.recordType,
           p.lga,
+          ...(p.lgas ?? []),
           p.location,
           p.administration,
+          p.lifecycleStatus,
           p.attribution.responsibleInstitution,
           p.narrative.projectDescription,
         ]
@@ -229,12 +343,15 @@ export const archiveRepository = {
     items = [...items].sort((a, b) => {
       if (sortMode === "title_asc") return a.title.localeCompare(b.title);
       if (sortMode === "catalog_asc") return a.catalogId.localeCompare(b.catalogId);
-      const yearA = parseInt(a.catalogId.split("-")[2] ?? "9999", 10) || 9999;
-      const yearB = parseInt(b.catalogId.split("-")[2] ?? "9999", 10) || 9999;
-      return sortMode === "chronological_desc" ? yearB - yearA : yearA - yearB;
+      const yearA = extractSortYear(a);
+      const yearB = extractSortYear(b);
+      if (yearA !== yearB) {
+        return sortMode === "chronological_desc" ? yearB - yearA : yearA - yearB;
+      }
+      return a.catalogId.localeCompare(b.catalogId);
     });
 
-    const pageSize = Math.max(1, Math.min(50, query.pageSize ?? 6));
+    const pageSize = Math.max(1, Math.min(250, query.pageSize ?? 12));
     const total = items.length;
     const totalPages = Math.max(1, Math.ceil(total / pageSize));
     const page = Math.max(1, Math.min(totalPages, query.page ?? 1));
@@ -334,7 +451,8 @@ export const archiveRepository = {
       contested,
       backlog,
       sources,
-      totalRecords: events.length + projects.length + documents.length + contested.length,
+      totalRecords:
+        events.length + projects.length + documents.length + contested.length,
     };
   },
 
@@ -347,8 +465,8 @@ export const archiveRepository = {
   },
 
   /**
-   * Live-calculated editorial metrics strip (Module 01B).
-   * Strictly derived from actual records — zero hardcoded numbers.
+   * Live-calculated archival metrics strictly derived from canonical database
+   * records — zero hardcoded numbers, zero double-counting.
    */
   getArchiveMetrics(): ArchiveMetrics {
     const eras = this.getEras();
@@ -359,6 +477,7 @@ export const archiveRepository = {
     const sources = this.getSources();
     const contested = this.getContestedRecords();
     const backlog = this.getResearchBacklog();
+    const breakdown = getCanonicalArchiveBreakdown();
 
     const allStatuses: VerificationStatus[] = [
       ...eras.map((e) => e.verificationStatus),
@@ -387,6 +506,14 @@ export const archiveRepository = {
         eras.length + events.length + projects.length + documents.length + contested.length,
       timelineEventsCount: events.length,
       publishedProjectsCount: projects.length,
+      individualProjectsCount: breakdown.byRecordType.individualProjects,
+      programmesCount: breakdown.byRecordType.programmes,
+      policyActivitiesCount: breakdown.byRecordType.policyActivities,
+      firstAdminCount: breakdown.byAdmin.ADMIN_A,
+      secondAdminCount: breakdown.byAdmin.ADMIN_B,
+      federalCount: breakdown.byAdmin.FEDERAL_MOD,
+      deepDiveDossiersCount: LEGACY_PROJECTS.length,
+      activeSectorsCount: breakdown.sectorCount,
       sourceRecordsCount: sources.length,
       documentsCount: documents.length,
       contestedRecordsCount: contested.length,
@@ -398,17 +525,11 @@ export const archiveRepository = {
     };
   },
 
-  /**
-   * Resolves both canonical era slugs and proposed Master Prompt 03 alias slugs.
-   */
   getEraBySlugOrAlias(slug: string): EraChapter | undefined {
     const canonical = ERA_SLUG_ALIASES[slug] ?? slug;
     return this.getEraBySlug(canonical);
   },
 
-  /**
-   * Chronological previous/next navigation for `/timeline/[id]`.
-   */
   getAdjacentTimelineEvents(idOrCatalogId: string): {
     previous: TimelineEvent | null;
     next: TimelineEvent | null;
@@ -430,10 +551,6 @@ export const archiveRepository = {
     );
   },
 
-  /**
-   * Speeches, Official Addresses & Recorded Broadcast Interviews
-   * Derived strictly from shared `ARCHIVE_DOCUMENTS` (zero duplication).
-   */
   getSpeeches(): ArchiveDocument[] {
     return this.getDocuments().filter(
       (doc) =>
@@ -449,10 +566,6 @@ export const archiveRepository = {
     );
   },
 
-  /**
-   * Unified Visual Archive Media Registry joining provenance records with
-   * visually verified rights-cleared local photography.
-   */
   getEnrichedMedia(): Array<{
     asset: MediaAsset;
     photo: CuratedArchivePhoto | null;
@@ -478,23 +591,55 @@ export const archiveRepository = {
   },
 
   /**
-   * Sector Directory & Detail Aggregation (Pages 20–21)
+   * Live Sector Directory Aggregation across the 19 controlled non-empty sectors.
+   * `recordCount` strictly reflects unique primary-sector records (sum = 234).
+   * `secondaryCount` tracks cross-sector associations separately without inflating totals.
    */
   getAllSectorSummaries(): Array<{
     meta: SectorTaxonomyMeta;
     projects: LegacyProject[];
+    secondaryProjects: LegacyProject[];
     eraIds: string[];
     recordCount: number;
+    secondaryCount: number;
+    firstAdminCount: number;
+    secondAdminCount: number;
+    federalCount: number;
+    individualProjectsCount: number;
+    programmesCount: number;
+    policyActivitiesCount: number;
   }> {
     const allProjects = this.getProjects();
     return SECTOR_TAXONOMY.map((meta) => {
       const projects = allProjects.filter((p) => p.sector === meta.name);
+      const secondaryProjects = allProjects.filter((p) =>
+        (p.secondarySectors ?? []).includes(meta.name)
+      );
       const eraIds = Array.from(new Set(projects.map((p) => p.eraId)));
       return {
         meta,
         projects,
+        secondaryProjects,
         eraIds,
         recordCount: projects.length,
+        secondaryCount: secondaryProjects.length,
+        firstAdminCount: projects.filter(
+          (p) => p.administrationCode === "ADMIN_A"
+        ).length,
+        secondAdminCount: projects.filter(
+          (p) => p.administrationCode === "ADMIN_B"
+        ).length,
+        federalCount: projects.filter(
+          (p) => p.administrationCode === "FEDERAL_MOD"
+        ).length,
+        individualProjectsCount: projects.filter(
+          (p) => p.recordType === "Individual Project"
+        ).length,
+        programmesCount: projects.filter((p) => p.recordType === "Programme")
+          .length,
+        policyActivitiesCount: projects.filter(
+          (p) => p.recordType === "Policy / Institutional Activity"
+        ).length,
       };
     });
   },
@@ -503,25 +648,36 @@ export const archiveRepository = {
     const meta = getSectorBySlug(slug);
     if (!meta) return null;
 
-    const projects = this.getProjects().filter((p) => p.sector === meta.name);
+    const allProjects = this.getProjects();
+    const projects = allProjects.filter((p) => p.sector === meta.name);
+    const secondaryProjects = allProjects.filter((p) =>
+      (p.secondarySectors ?? []).includes(meta.name)
+    );
     const projectIdSet = new Set(projects.map((p) => p.id));
     const eraIdSet = new Set(projects.map((p) => p.eraId));
 
     const events = this.getTimelineEvents().filter(
       (ev) =>
         ev.relatedProjectIds.some((pid) => projectIdSet.has(pid)) ||
-        (meta.name === "Legislation and Governance" &&
-          (ev.recordType === "Legislation" || ev.recordType === "Election")) ||
-        (meta.name === "Defence and Security" &&
+        (meta.name === "Public Administration and Government Institutions" &&
+          (ev.recordType === "Election" || ev.recordType === "Appointment")) ||
+        (meta.name === "Security and Public Safety" &&
           ev.eraId === "era-05-minister-of-defence") ||
-        (meta.name === "Water and Drainage" && ev.eraId === "era-01-wreca")
+        (meta.name === "Water Supply and Sanitation" &&
+          ev.eraId === "era-01-wreca")
     );
 
     const documents = this.getDocuments().filter((doc) =>
       doc.relatedProjectIds.some((pid) => projectIdSet.has(pid))
     );
 
-    const locations = Array.from(new Set(projects.map((p) => p.lga)));
+    const locations = Array.from(
+      new Set(
+        projects.flatMap((p) =>
+          p.lgas && p.lgas.length > 0 ? p.lgas : [p.lga]
+        )
+      )
+    );
     const eras = this.getEras().filter((e) => eraIdSet.has(e.id));
 
     const verificationCounts: Record<string, number> = {};
@@ -530,36 +686,62 @@ export const archiveRepository = {
         (verificationCounts[p.verificationStatus] ?? 0) + 1;
     }
 
+    const breakdown = {
+      firstAdminCount: projects.filter((p) => p.administrationCode === "ADMIN_A")
+        .length,
+      secondAdminCount: projects.filter((p) => p.administrationCode === "ADMIN_B")
+        .length,
+      federalCount: projects.filter((p) => p.administrationCode === "FEDERAL_MOD")
+        .length,
+      individualProjectsCount: projects.filter(
+        (p) => p.recordType === "Individual Project"
+      ).length,
+      programmesCount: projects.filter((p) => p.recordType === "Programme")
+        .length,
+      policyActivitiesCount: projects.filter(
+        (p) => p.recordType === "Policy / Institutional Activity"
+      ).length,
+    };
+
     return {
       meta,
       projects,
+      secondaryProjects,
       events,
       documents,
       locations,
       eras,
       verificationCounts,
+      breakdown,
     };
   },
 
   /**
-   * Geographic Directory & Individual Location Aggregation (Pages 22–23)
-   * Strictly matches explicit `lga` or `location` strings — zero geographic inference.
+   * Geographic Directory & Individual Location Aggregation.
+   * Uses explicit normalized `lgas` arrays (zero substring collisions).
    */
   getAllLocationSummaries(): Array<{
     meta: LocationTaxonomyMeta;
     projectCount: number;
+    statewideCount: number;
     eventCount: number;
     totalCount: number;
   }> {
     const projects = this.getProjects();
     const events = this.getTimelineEvents();
+    const statewideCount = projects.filter((p) => p.isStatewide).length;
 
     return LOCATION_TAXONOMY.map((meta) => {
-      const matchedProjects = projects.filter((p) =>
-        meta.slug === "kano-state"
-          ? p.lga !== "Federal / National" && p.lga !== "International"
-          : p.lga === meta.name
-      );
+      const matchedProjects = projects.filter((p) => {
+        if (meta.slug === "kano-state") return p.scope === "Kano State";
+        if (meta.slug === "federal-national") return p.scope === "Federal / National";
+        if (meta.slug === "international") return p.scope === "International";
+        const target = meta.name.toLowerCase();
+        return (
+          (p.lgas ?? []).some((l) => l.toLowerCase() === target) ||
+          p.lga.toLowerCase() === target
+        );
+      });
       const matchedEvents = events.filter((ev) => {
         if (meta.slug === "kano-state") return ev.scope === "Kano State";
         if (meta.slug === "federal-national") return ev.scope === "Federal / National";
@@ -569,6 +751,7 @@ export const archiveRepository = {
       return {
         meta,
         projectCount: matchedProjects.length,
+        statewideCount: meta.category === "Kano State LGA" ? statewideCount : 0,
         eventCount: matchedEvents.length,
         totalCount: matchedProjects.length + matchedEvents.length,
       };
@@ -579,11 +762,22 @@ export const archiveRepository = {
     const meta = getLocationBySlug(slug);
     if (!meta) return null;
 
-    const projects = this.getProjects().filter((p) =>
-      meta.slug === "kano-state"
-        ? p.lga !== "Federal / National" && p.lga !== "International"
-        : p.lga === meta.name
-    );
+    const allProjects = this.getProjects();
+    const projects = allProjects.filter((p) => {
+      if (meta.slug === "kano-state") return p.scope === "Kano State";
+      if (meta.slug === "federal-national") return p.scope === "Federal / National";
+      if (meta.slug === "international") return p.scope === "International";
+      const target = meta.name.toLowerCase();
+      return (
+        (p.lgas ?? []).some((l) => l.toLowerCase() === target) ||
+        p.lga.toLowerCase() === target
+      );
+    });
+
+    const statewideProjects =
+      meta.category === "Kano State LGA"
+        ? allProjects.filter((p) => p.isStatewide === true)
+        : [];
 
     const events = this.getTimelineEvents().filter((ev) => {
       if (meta.slug === "kano-state") return ev.scope === "Kano State";
@@ -623,6 +817,7 @@ export const archiveRepository = {
     return {
       meta,
       projects,
+      statewideProjects,
       events,
       media,
       institutions,
@@ -631,9 +826,6 @@ export const archiveRepository = {
     };
   },
 
-  /**
-   * Public Editorial Corrections & Clarifications (Pages 38–39)
-   */
   getCorrections(): PublicCorrectionRecord[] {
     return ARCHIVE_CORRECTIONS;
   },
@@ -645,7 +837,7 @@ export const archiveRepository = {
   },
 
   /**
-   * Comprehensive Live Archive Statistics (Page 05 — `/statistics`)
+   * Comprehensive Live Archive Statistics (reconciled to canonical 234 unique projects)
    */
   getExtendedStatistics() {
     const metrics = this.getArchiveMetrics();
@@ -657,6 +849,8 @@ export const archiveRepository = {
     const contested = this.getContestedRecords();
     const media = this.getMediaRegistry();
     const backlog = this.getResearchBacklog();
+    const canonicalBreakdown = getCanonicalArchiveBreakdown();
+    const sectorReconciliation = getSectorReconciliationMatrix();
 
     const byVerificationStatus: Record<VerificationStatus, number> = {
       Verified: 0,
@@ -697,27 +891,23 @@ export const archiveRepository = {
     });
 
     const representedLgas = Array.from(
-      new Set(
-        projects
-          .map((p) => p.lga)
-          .filter(
-            (l) =>
-              l !== "Federal / National" &&
-              l !== "International" &&
-              l !== "Multiple Locations (Kano State)" &&
-              l !== "Location Not Established"
-          )
-      )
-    );
+      new Set(projects.flatMap((p) => p.lgas ?? []))
+    ).sort((a, b) => a.localeCompare(b));
 
     const bySector = this.getAllSectorSummaries().map((s) => ({
       sector: s.meta.name,
       slug: s.meta.slug,
       count: s.recordCount,
+      secondaryCount: s.secondaryCount,
+      firstAdminCount: s.firstAdminCount,
+      secondAdminCount: s.secondAdminCount,
+      federalCount: s.federalCount,
     }));
 
     return {
       metrics,
+      canonicalBreakdown,
+      sectorReconciliation,
       mediaCount: media.length,
       speechesCount: this.getSpeeches().length,
       correctionsCount: ARCHIVE_CORRECTIONS.length,

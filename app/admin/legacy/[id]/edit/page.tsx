@@ -27,7 +27,7 @@ export default async function AdminEditLegacyProjectPage({
 
   return (
     <AdminRecordFormTemplate
-      eyebrow={`Admin Group C · Edit Project (${prj.catalogId}) (Page 71)`}
+      eyebrow={`Admin Group C · Edit Project (${prj.catalogId})`}
       title={`Edit: ${prj.title}`}
       subtitle={`${prj.sector} · ${prj.lga} · ${prj.citations.length} citations · Manage 7-stage milestones separately in Lifecycle view.`}
       backHref="/admin/legacy"

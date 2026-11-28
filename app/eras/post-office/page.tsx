@@ -58,7 +58,7 @@ export default function PostOfficeActivitiesPage() {
           <AlertCircle className="w-5 h-5 text-[#F5C2C2] shrink-0 mt-0.5" aria-hidden="true" />
           <div className="text-xs sm:text-sm text-gallery-white/90 space-y-1">
             <p className="font-mono uppercase tracking-wider text-[11px] text-[#F5C2C2] font-semibold">
-              Constitutional Boundary Rule (Section 4 · Page 17)
+              Constitutional Boundary Rule (Section 4)
             </p>
             <p className="leading-relaxed">
               Activities after the close of the 8th Senate term in June 2019 are

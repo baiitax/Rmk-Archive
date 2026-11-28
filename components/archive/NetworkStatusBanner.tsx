@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { RefreshCw, WifiOff } from "lucide-react";
 
 /**
- * Offline & Network Degradation Banner (Page 52)
+ * Offline & Network Degradation Banner
  *
  * Non-intrusively alerts visitors when browser connectivity drops and allows
  * safe retry without discarding form input or breaking reading state.

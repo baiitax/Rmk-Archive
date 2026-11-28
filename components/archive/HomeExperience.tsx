@@ -45,6 +45,12 @@ interface ArchiveMetricsSummary {
   pendingPrimaryCount: number;
   sourceRecordsCount: number;
   publishedProjectsCount: number;
+  individualProjectsCount: number;
+  programmesCount: number;
+  policyActivitiesCount: number;
+  firstAdminCount: number;
+  secondAdminCount: number;
+  federalCount: number;
   timelineEventsCount: number;
   documentsCount: number;
   erasCount: number;
@@ -112,9 +118,9 @@ export function HomeExperience({
       href: "/eras",
     },
     {
-      label: "Master Register Entries",
-      value: 247,
-      sublabel: "235 unique + 12 dossiers",
+      label: "Canonical Public Records",
+      value: metrics.publishedProjectsCount,
+      sublabel: `${metrics.individualProjectsCount} projects · ${metrics.programmesCount} programmes · ${metrics.policyActivitiesCount} policy`,
       qualification: "Documented Catalog",
       href: "/legacy",
     },

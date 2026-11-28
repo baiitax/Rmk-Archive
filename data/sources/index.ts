@@ -649,44 +649,16 @@ export const ARCHIVE_SOURCES: SourceRecord[] = [
     originalUrl: "https://www.eisa.org/storage/2023/05/2012-journal-of-african-elections-v11n1-eisa.pdf",
     repositoryLocation: "EISA Digital Journal Repository",
     documentReference: "EISA-JAE-V11N1-2012",
-    pageOrSectionRef: "Contextual analysis of 1999–2000 northern Sharia implementation & 2011 election",
+    pageOrSectionRef: "Electoral analysis of Fourth Republic realignments & 2011 Nigerian general elections",
     language: "English",
     copyrightStatus: "Open Institutional / Academic Access",
     dateAccessed: "2026-11-28",
     fileAttachmentRef: null,
     verificationNotes:
-      "Peer-reviewed academic analysis contextualizing the 1999–2000 introduction of Sharia legal codes across 12 northern Nigerian states including Kano, communal tensions, federal-state constitutional debate, and Nigeria's 2011 electoral realignment.",
+      "Peer-reviewed academic analysis contextualizing Fourth Republic state electoral politics across northern Nigeria including Kano, party coalitions, and Nigeria's 2011 electoral realignment.",
     independenceNote:
       "Peer-reviewed African electoral scholarship providing independent academic context.",
     isCompleteCitation: true,
-  },
-  {
-    id: "src-gamji-sharia-kano",
-    catalogId: "RMK-SRC-0021",
-    title: "Sharia Implementation in Kano State (Legal & Statutory Analysis)",
-    author: "Contextual Legal Essayist (Archived on Gamji)",
-    institution: "Gamji Historical Commentary Repository",
-    sourceCategory: "Secondary and Contextual Materials",
-    sourceTier: 6,
-    publicationDate: null,
-    documentDate: {
-      isoStart: "2000-11-28",
-      displayEn: "Documenting events of 21 June & 28 November 2000",
-      precision: "range",
-    },
-    originalUrl: "http://www.gamji.com/article3000/NEWS3706.htm",
-    repositoryLocation: "Gamji Online Archive",
-    documentReference: "GAMJI-NEWS3706",
-    pageOrSectionRef: "Statutory references to Kano Sharia Penal Code Law 2000 & Sharia Courts Law 2000",
-    language: "English",
-    copyrightStatus: "Copyrighted — Bibliographic Reference & Lawful Link Only",
-    dateAccessed: "2026-11-28",
-    fileAttachmentRef: null,
-    verificationNotes:
-      "Cites key statutory milestones: public declaration of Sharia implementation on 21 June 2000, signing of the Sharia Penal Code Bill on 28 November 2000, Sharia Courts Law 2000, and Criminal Procedure Code (Amendment) Law 2000. Classified as Tier 6 Secondary/Contextual pending direct verification against the official Kano State Gazette text.",
-    independenceNote:
-      "Secondary legal commentary; cross-checked against BBC News (26 Nov 2000) and Weekly Trust (30 June 2000) contemporary reporting references.",
-    isCompleteCitation: false,
   },
   {
     id: "src-ournigeria-profile",
@@ -775,6 +747,40 @@ export const ARCHIVE_SOURCES: SourceRecord[] = [
       "Documents the 8th Senate political rift between Senator Rabiu Kwankwaso and Kano Governor Abdullahi Umar Ganduje preceding Kwankwaso's July 2018 defection from APC back to PDP.",
     independenceNote:
       "Independent contemporary political reporting.",
+    isCompleteCitation: true,
+  },
+  {
+    id: "src-master-project-register-2026",
+    catalogId: "RMK-SRC-0025",
+    title:
+      "Comprehensive Archival Register of Projects, Programmes & Public Initiatives of Governor Rabiu Musa Kwankwaso (1999–2003 & 2011–2015)",
+    author: "RMK Archive Research & Documentation Unit",
+    institution: "The Kwankwaso Historical Digital Archive",
+    sourceCategory: "Institutional Sources",
+    sourceTier: 2,
+    publicationDate: {
+      isoStart: "2026-04-01",
+      displayEn: "April 2026 (Edition 1.0, Audited November 2026)",
+      precision: "month_year",
+    },
+    documentDate: {
+      isoStart: "1999-05-29",
+      isoEnd: "2015-05-29",
+      displayEn: "1999–2003 & 2011–2015 (Post-handover status verified through 2026)",
+      precision: "range",
+    },
+    originalUrl: null,
+    repositoryLocation: "RMK Digital Archive Curatorial Registry (Parts I–VII)",
+    documentReference: "RMK-MPR-2026-ED1",
+    pageOrSectionRef: "Parts I–VII (Administration A & B Category Tables, 44-LGA Matrix, Programmes & Financial Ledgers)",
+    language: "English",
+    copyrightStatus: "Open Institutional / Academic Access",
+    dateAccessed: "2026-11-28",
+    fileAttachmentRef: null,
+    verificationNotes:
+      "Structured archival register compiled from official Kano State budgets (2012–2015), Debt Management Office (DMO) datasets, independent Nigerian journalism (Daily Trust, Premium Times, Vanguard, Dubawa, CDD), and ADUSTECH/YUMSUK institutional histories. Unaudited figures and unverified records are explicitly marked 'Not documented in available sources' or 'Pending Primary Source Verification'.",
+    independenceNote:
+      "Internal multi-source archival synthesis subject to editorial audit and primary-source verification backlog.",
     isCompleteCitation: true,
   },
 ];

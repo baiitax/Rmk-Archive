@@ -178,14 +178,15 @@ export function ProjectsRegisterExperience({
             <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
               {dataset.metadata.subtitle} — strictly separating{" "}
               <strong className="text-brand-light">
-                Administration A (1999–2003, 107 rows)
+                Administration A (1999–2003, {dataset.metadata.administrations[0]?.uniqueRecords ?? 104} register rows)
               </strong>{" "}
               and{" "}
               <strong className="text-gallery-white">
-                Administration B (2011–2015, 140 rows / 128 unique)
+                Administration B (2011–2015, {dataset.metadata.administrations[1]?.totalTableRows ?? 140} rows / {dataset.metadata.administrations[1]?.uniqueRecords ?? 128} unique)
               </strong>{" "}
-              across 23 standardized sectors, all 44 Kano LGAs, and 12 curated
-              deep-dive archival dossiers.
+              across 19 active controlled sectors, all 44 Kano LGAs, and{" "}
+              {projects.length} deep-dive dossiers. Every unique record opens its
+              own dedicated detail page.
             </p>
           </div>
 
@@ -373,7 +374,7 @@ export function ProjectsRegisterExperience({
               <strong>Curated Deep-Dive Archival Dossiers (12):</strong>{" "}
               Full narrative dossiers with multi-source citations, 7-stage
               lifecycle timelines, attribution records, and photographic
-              evidence — linked directly from the 247-row Master Project
+              evidence — integrated with the canonical 234-record public archive
               Register.
             </div>
             <Suspense

@@ -32,7 +32,7 @@ export default async function AdminMediaEditorPage({
 
   return (
     <AdminRecordFormTemplate
-      eyebrow={`Admin Group D · ${isNew ? "Register Media Asset" : `Edit ${asset!.catalogId}`} (Page 84)`}
+      eyebrow={`Admin Group D · ${isNew ? "Register Media Asset" : `Edit ${asset!.catalogId}`}`}
       title={isNew ? "Upload & Register Media Asset" : `Edit Media: ${asset!.title}`}
       subtitle="Strict provenance and copyright metadata required before any photograph enters the Visual Archive or era/project frames."
       backHref="/admin/media"

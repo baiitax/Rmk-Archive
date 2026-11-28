@@ -127,7 +127,7 @@ export function AdminWorkbenchClient({
       <header className="pb-6 border-b border-hairline flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-widest text-gold-accessible">
-            Module 07 · Editorial CMS Governance Prototype
+            Editorial CMS Governance Prototype
           </p>
           <h1 className="font-serif text-3xl sm:text-4xl font-bold text-ink mt-1">
             {t.admin.heading}

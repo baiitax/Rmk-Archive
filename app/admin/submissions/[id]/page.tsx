@@ -47,7 +47,7 @@ export default function AdminSubmissionDetailPage() {
       <header className="pb-4 border-b border-stone-warm/70 space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="font-mono text-[11px] uppercase tracking-widest text-crimson-deep font-semibold">
-            Admin Group E · Submission Triage ({submission.referenceCode}) (Page 86)
+            Admin Group E · Submission Triage ({submission.referenceCode})
           </p>
           <span className="font-mono text-xs px-2.5 py-1 rounded-sm bg-parchment border border-stone-warm text-ink font-semibold">
             Status: {status}

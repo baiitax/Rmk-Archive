@@ -54,7 +54,16 @@ export default async function LocationDetailPage({
   const detail = archiveRepository.getLocationDetail(slug);
   if (!detail) notFound();
 
-  const { meta, projects, events, media, institutions, sources, backlog } = detail;
+  const {
+    meta,
+    projects,
+    statewideProjects,
+    events,
+    media,
+    institutions,
+    sources,
+    backlog,
+  } = detail;
   const lgaRegisterEntry = getLgaRegisterEntryByName(meta.name);
   const registerRows = getRegisterRowsByLgaName(meta.name);
 
@@ -82,10 +91,13 @@ export default async function LocationDetailPage({
       <section className="grid grid-cols-2 sm:grid-cols-5 gap-4">
         {[
           {
-            label: "Master Register Rows",
-            value: registerRows.length,
+            label: "LGA-Specific Records",
+            value: projects.length,
           },
-          { label: "Deep-Dive Dossiers", value: projects.length },
+          {
+            label: "Statewide Programmes",
+            value: statewideProjects.length,
+          },
           { label: "Timeline Events", value: events.length },
           { label: "Archival Photographs", value: media.length },
           { label: "Linked Sources", value: sources.length },

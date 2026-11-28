@@ -26,7 +26,7 @@ export default function AdminLibraryPage() {
 
   return (
     <AdminTableTemplate
-      eyebrow="Admin Group D · Digital Document Catalog (Page 75)"
+      eyebrow="Admin Group D · Digital Document Catalog"
       title="Manage Documents"
       description="Register official reports, speeches, interviews, and bibliographic references with strict copyright clearance and bilingual translation metadata."
       createHref="/admin/library/new"

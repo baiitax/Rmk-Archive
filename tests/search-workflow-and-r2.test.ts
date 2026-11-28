@@ -27,7 +27,7 @@ describe("Unified Archive Search Engine", () => {
       category: "Contested Record",
       verificationStatus: "Contested",
     });
-    expect(res.total).toBe(6);
+    expect(res.total).toBe(5);
     expect(res.items.every((i) => i.verificationStatus === "Contested")).toBe(
       true
     );

@@ -26,7 +26,7 @@ export default async function AdminEditTimelineEventPage({
 
   return (
     <AdminRecordFormTemplate
-      eyebrow={`Admin Group C · Edit Timeline Event (${ev.catalogId}) (Page 68)`}
+      eyebrow={`Admin Group C · Edit Timeline Event (${ev.catalogId})`}
       title={`Edit: ${ev.title}`}
       subtitle={`Sort year: ${ev.sortYear} · ${ev.citations.length} source citations linked.`}
       backHref="/admin/timeline"

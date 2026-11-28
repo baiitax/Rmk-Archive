@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function ProjectLifecycleGuidePage() {
   return (
     <EditorialPageShell
-      eyebrow="Evidentiary Standard · Project Lifecycle Separation (Page 24)"
+      eyebrow="Evidentiary Standard · Project Lifecycle Separation"
       title="Seven-Stage Project Lifecycle Guide"
       subtitle="In Nigerian public governance reporting, policy announcements, foundation-laying ceremonies, and ribbon-cuttings are frequently conflated with sustained operational outcomes. This archive strictly separates seven evidentiary stages."
       breadcrumbs={[

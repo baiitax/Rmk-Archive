@@ -6,15 +6,24 @@ import Image from "next/image";
 import {
   ArrowUpRight,
   Building2,
+  CloudRain,
   Coins,
   Droplets,
+  Factory,
   GraduationCap,
+  HandHeart,
   HeartPulse,
+  Home,
   Landmark,
   MapPin,
   Route,
+  Shield,
   Sprout,
+  Store,
+  TreePine,
+  Trophy,
   Users,
+  Zap,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import type { LegacyProject, ProjectSector } from "@/types/archive";
@@ -30,52 +39,109 @@ import { PROJECT_LIFECYCLE_STAGES } from "@/lib/archive/constants";
  */
 export function getSectorVisualMeta(sector: ProjectSector) {
   switch (sector) {
-    case "Education and Human Capital":
+    case "Education":
       return {
         icon: GraduationCap,
         gradient: "from-[#2A0E16] via-[#4A131E] to-[#1A1315]",
         accent: "text-gold-light",
       };
-    case "Roads and Transportation":
-    case "Infrastructure":
-      return {
-        icon: Route,
-        gradient: "from-[#1A1618] via-[#3A1419] to-[#131011]",
-        accent: "text-gold-light",
-      };
-    case "Healthcare":
+    case "Healthcare and Public Health":
       return {
         icon: HeartPulse,
         gradient: "from-[#16231D] via-[#263C31] to-[#121614]",
         accent: "text-[#BFE3CB]",
       };
-    case "Water and Drainage":
+    case "Roads and Transportation":
+      return {
+        icon: Route,
+        gradient: "from-[#1A1618] via-[#3A1419] to-[#131011]",
+        accent: "text-gold-light",
+      };
+    case "Water Supply and Sanitation":
       return {
         icon: Droplets,
         gradient: "from-[#132030] via-[#203854] to-[#10151C]",
         accent: "text-[#BBD5F2]",
       };
-    case "Agriculture":
+    case "Drainage and Flood Control":
+      return {
+        icon: CloudRain,
+        gradient: "from-[#14222D] via-[#213B4F] to-[#11161C]",
+        accent: "text-[#BBD5F2]",
+      };
+    case "Agriculture and Rural Development":
       return {
         icon: Sprout,
         gradient: "from-[#1C2618] via-[#2D3E25] to-[#131711]",
         accent: "text-[#CFE3BC]",
       };
-    case "Youth Development":
-    case "Women and Social Development":
-    case "Social Welfare":
+    case "Housing and Urban Development":
+      return {
+        icon: Home,
+        gradient: "from-[#1E1718] via-[#3D1419] to-[#120F10]",
+        accent: "text-gold-light",
+      };
+    case "Markets and Commerce":
+      return {
+        icon: Store,
+        gradient: "from-[#291912] via-[#46291A] to-[#17110F]",
+        accent: "text-[#F2CFA4]",
+      };
+    case "Youth Development and Empowerment":
+    case "Women Development and Empowerment":
       return {
         icon: Users,
         gradient: "from-[#2D1A12] via-[#4C2A1A] to-[#181210]",
         accent: "text-[#F2CFA4]",
       };
-    case "Legislation and Governance":
-    case "Defence and Security":
-    case "Institutional Development":
+    case "Sports and Recreation":
+      return {
+        icon: Trophy,
+        gradient: "from-[#271C11] via-[#45311A] to-[#16120D]",
+        accent: "text-gold-light",
+      };
+    case "Security and Public Safety":
+      return {
+        icon: Shield,
+        gradient: "from-[#1C1420] via-[#3A1320] to-[#131015]",
+        accent: "text-gold-light",
+      };
+    case "Public Administration and Government Institutions":
       return {
         icon: Landmark,
         gradient: "from-[#1C1420] via-[#3A1320] to-[#131015]",
         accent: "text-gold-light",
+      };
+    case "Community Development":
+    case "Religious and Community Institutions":
+      return {
+        icon: Building2,
+        gradient: "from-[#1E1718] via-[#3D1419] to-[#120F10]",
+        accent: "text-gold-light",
+      };
+    case "Environment and Sanitation":
+      return {
+        icon: TreePine,
+        gradient: "from-[#15241B] via-[#233D2D] to-[#101713]",
+        accent: "text-[#BFE3CB]",
+      };
+    case "Energy and Electricity":
+      return {
+        icon: Zap,
+        gradient: "from-[#261E10] via-[#443518] to-[#16130C]",
+        accent: "text-gold-light",
+      };
+    case "Industrial and Economic Development":
+      return {
+        icon: Factory,
+        gradient: "from-[#1B181C] via-[#342630] to-[#131014]",
+        accent: "text-gold-light",
+      };
+    case "Social Welfare and Poverty Reduction":
+      return {
+        icon: HandHeart,
+        gradient: "from-[#2D1A12] via-[#4C2A1A] to-[#181210]",
+        accent: "text-[#F2CFA4]",
       };
     default:
       return {

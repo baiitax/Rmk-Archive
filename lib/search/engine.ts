@@ -39,13 +39,13 @@ export const SEARCH_SUGGESTIONS = [
   "Flyover",
   "Foreign Scholarship",
   "Kwankwasiyya City",
-  "Sharia 2000",
+  "Watari Water",
+  "KAROTA",
+  "Tiga Hydro",
   "Defence",
   "Chatham House",
-  "NDDC",
   "Kiru",
-  "RMK-PRJ-2001-001",
-  "Dubawa",
+  "RMK-A-CAT-05-01",
 ];
 
 function scoreMatch(haystack: string, title: string, catalogId: string, tokens: string[]): number {
@@ -161,11 +161,17 @@ export function searchArchive(params: {
   for (const prj of archiveRepository.getProjects()) {
     const hay = [
       prj.catalogId,
+      prj.registerCatalogId ?? "",
       prj.title,
       prj.titleHa ?? "",
+      ...(prj.alternativeNames ?? []),
       prj.shortSummary,
       prj.sector,
+      ...(prj.secondarySectors ?? []),
+      prj.recordType,
+      prj.lifecycleStatus,
       prj.lga,
+      ...(prj.lgas ?? []),
       prj.location,
       prj.administration,
       prj.attribution.responsibleInstitution,
@@ -179,7 +185,7 @@ export function searchArchive(params: {
         catalogId: prj.catalogId,
         category: "Legacy Project",
         title: prj.title,
-        subtitle: `${prj.sector} · ${prj.lga} · ${prj.administration}`,
+        subtitle: `${prj.recordType} · ${prj.sector} · ${prj.lga} · ${prj.administration}`,
         excerpt: buildExcerpt(prj.shortSummary, tokens),
         href: `/legacy/${prj.id}`,
         dateLabel: prj.administration,
@@ -253,7 +259,7 @@ export function searchArchive(params: {
       cnt.title,
       cnt.disputedDetail,
       cnt.eventSummary,
-      cnt.officialOrLegalRecord,
+      cnt.officialRecord,
       cnt.independentEvidence,
       cnt.alternativeAccounts,
     ].join(" ");

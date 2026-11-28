@@ -22,7 +22,7 @@ export default function AdminSubmissionsPage() {
 
   return (
     <AdminTableTemplate
-      eyebrow="Admin Group E · Public Participation Intake (Page 85)"
+      eyebrow="Admin Group E · Public Participation Intake"
       title="Submission Management"
       description="Evaluate submitted historical documents, photographs, and factual corrections. Public submissions never publish automatically and require independent editorial verification."
       rows={rows}

@@ -50,7 +50,7 @@ export default function EditorialPolicyPage() {
 
   return (
     <EditorialPageShell
-      eyebrow="Research Methodology · Editorial Governance Charter (Page 35)"
+      eyebrow="Research Methodology · Editorial Governance Charter"
       title="Research & Editorial Policy"
       subtitle="Published governance rules binding researchers, verification editors, and archivists contributing to The Rabiu Musa Kwankwaso Digital Archive."
       breadcrumbs={[

@@ -52,7 +52,7 @@ export default function AdminCitationsPage() {
 
   return (
     <AdminTableTemplate
-      eyebrow="Admin Group D · Cross-Archive Citation Graph (Page 82)"
+      eyebrow="Admin Group D · Cross-Archive Citation Graph"
       title="Manage Citations"
       description="Audit explicit evidentiary links connecting historical eras and legacy projects to Master Source Registry records, flagging source independence and tier levels."
       createHref="/admin/sources/new"

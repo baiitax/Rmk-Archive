@@ -27,7 +27,7 @@ export default function VerificationFrameworkPage() {
 
   return (
     <EditorialPageShell
-      eyebrow="Research Methodology · Standard 02 (Page 34)"
+      eyebrow="Research Methodology · Standard 02"
       title="Archival Verification Framework"
       subtitle="Every published record carries an explicit verification status badge so readers immediately see what is verified by authoritative records, what remains partially corroborated, what is pending primary gazettes, and what is contested."
       breadcrumbs={[

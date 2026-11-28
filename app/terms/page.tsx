@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     "Permitted scholarly, journalistic, and civic uses, archival evidentiary disclaimers, attribution obligations, and responsible conduct on The Rabiu Musa Kwankwaso Digital Archive.",
 };
 
-const LEGAL_SUBNAV = [
+const GOVERNANCE_SUBNAV = [
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms of Use", href: "/terms", active: true },
   { label: "Accessibility", href: "/accessibility" },
@@ -19,11 +19,11 @@ const LEGAL_SUBNAV = [
 export default function TermsOfUsePage() {
   return (
     <EditorialPageShell
-      eyebrow="Legal & Institutional Governance (Page 46)"
+      eyebrow="Institutional Governance & Terms"
       title="Terms of Use"
       subtitle="Conditions governing public, academic, journalistic, and civic use of The Rabiu Musa Kwankwaso Digital Archive."
       breadcrumbs={[{ label: "Terms of Use" }]}
-      subNav={LEGAL_SUBNAV}
+      subNav={GOVERNANCE_SUBNAV}
     >
       <div className="space-y-6 max-w-4xl">
         <section className="glass-panel rounded-sm p-6 space-y-2.5">

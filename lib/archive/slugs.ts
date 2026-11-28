@@ -4,7 +4,7 @@ import type { ProjectSector } from "@/types/archive";
 
 /**
  * Deterministic slug generator for controlled archival taxonomies
- * (Sectors, Kano State's 44 LGAs, Federal/International scopes).
+ * (19 Active Policy Sectors, Kano State's 44 LGAs, Federal/International scopes).
  */
 export function slugifyTaxonomy(value: string): string {
   return value
@@ -15,8 +15,8 @@ export function slugifyTaxonomy(value: string): string {
 }
 
 /**
- * Canonical mapping from proposed Master Prompt 03 era slugs to the
- * stable archival era slugs already published in data/eras/index.ts.
+ * Canonical mapping from era alias slugs to the stable archival era slugs
+ * published in data/eras/index.ts.
  */
 export const ERA_SLUG_ALIASES: Record<string, string> = {
   "engineering-civil-service": "wreca-civil-service",
@@ -36,40 +36,44 @@ export interface SectorTaxonomyMeta {
 }
 
 const SECTOR_DESCRIPTIONS: Record<ProjectSector, string> = {
-  Infrastructure:
-    "Major civil works, public buildings, interchanges, and metropolitan structural assets documented across state and federal portfolios.",
+  Education:
+    "Primary and secondary schools, state universities, technical colleges, specialised post-secondary institutes, domestic and foreign scholarship programmes, examination sponsorship, and student welfare policies.",
+  "Healthcare and Public Health":
+    "Specialist and general hospitals, primary healthcare centres, medical and nursing training schools, routine immunisation and malaria partnerships, maternal-child health, and drug-quality enforcement.",
   "Roads and Transportation":
-    "Urban flyovers, arterial highways, metropolitan corridors, and rural trunk roads evaluated across planning, construction, and operational phases.",
-  "Education and Human Capital":
-    "State universities, specialized institutes, overseas and domestic scholarship programmes, and foundational schooling reforms.",
-  Healthcare:
-    "Hospital facilities, primary healthcare initiatives, maternal-child interventions, and medical workforce training records.",
-  Agriculture:
-    "Irrigation schemes, agricultural training institutes, farm inputs, and agro-economic initiatives across Kano's rural LGAs.",
-  "Water and Drainage":
-    "Municipal water supply systems, WRECA engineering works, dam maintenance, and urban flood drainage programmes.",
-  "Urban Development":
-    "Metropolitan planning, new town layouts, urban renewal projects, and civic beautification works.",
-  Housing:
-    "Public estate developments, satellite city schemes, and housing finance records, including transparently documented contested liabilities.",
+    "Urban flyovers and underpasses, metropolitan arterial and gateway roads, 5-km LGA township corridors, rural feeder roads, road maintenance agencies, traffic management, and public transport infrastructure.",
+  "Water Supply and Sanitation":
+    "Regional water supply schemes, Challawa and Watari waterworks rehabilitation, urban water storage and trunk reticulation, rural boreholes, treatment chemicals, and WRECA water-engineering operations.",
+  "Drainage and Flood Control":
+    "Urban stormwater drainage networks, Jakara River channelisation and covered box-culvert works, and roadside flood-mitigation drainage across metropolitan and LGA corridors.",
+  "Agriculture and Rural Development":
+    "Fertiliser blending and distribution, extension services, irrigation schemes, tractor mechanisation, livestock vaccination, dry-season input programmes, and specialised agricultural training institutes.",
+  "Housing and Urban Development":
+    "Greenfield satellite housing cities, public estate rehabilitation, government quarters, civil servant housing finance schemes, external estate infrastructure, and urban land-use planning.",
   "Markets and Commerce":
-    "Commercial hubs, market modernization works, and enterprise support programmes.",
-  "Defence and Security":
-    "Federal Ministry of Defence institutional portfolio, peacekeeping diplomacy, and security coordination records.",
-  "Legislation and Governance":
-    "Parliamentary leadership, constitutional conference proceedings, statutory enactments, fiscal governance, and administrative reforms.",
-  "Youth Development":
-    "Vocational craft institutes, technical skill acquisition centres, and youth employment programmes.",
-  "Women and Social Development":
-    "Women's empowerment centres, social inclusion initiatives, and family support interventions.",
-  Sports:
-    "Sporting institutes, stadium works, and athletics development programmes.",
-  "Social Welfare":
-    "Public social assistance, school feeding initiatives, and poverty alleviation schemes.",
-  "Institutional Development":
-    "Creation and restructuring of statutory agencies, academic bodies, and public-sector training institutions.",
-  "Other documented sectors":
-    "Cross-cutting or multi-sector historical records that do not fall strictly within a single primary sector classification.",
+    "Major urban market rehabilitation and remodelling, modern commercial hub planning, public abattoir operations, and community/LGA microfinance banks.",
+  "Youth Development and Empowerment":
+    "Youth entrepreneurship development programmes, multi-trade vocational empowerment, direct starter kits and artisan grants, and public-sector graduate employment initiatives.",
+  "Women Development and Empowerment":
+    "Women's micro-enterprise cash grants, vocational skills training centres, cooperative enterprise support, catering and artisan equipment, and adult women's literacy programmes.",
+  "Sports and Recreation":
+    "Public stadium rehabilitation, indoor sports halls, sports complexes, specialised sports academy development, and state support for professional athletics.",
+  "Security and Public Safety":
+    "Multi-agency security logistics support, fire service trucks and station rehabilitation, corporate security personnel training, emergency disaster relief, urban traffic safety policy, and federal defence administration.",
+  "Public Administration and Government Institutions":
+    "Statutory public institutions, ministries, electoral administration, public broadcasting and publishing agencies, secretariat facilities, civil service payroll reforms, public finance, and annual state budgets.",
+  "Community Development":
+    "Ward-level Community Re-orientation Committees, grassroots rural micro-projects across all 44 LGAs, and public cultural heritage preservation institutions.",
+  "Environment and Sanitation":
+    "Metropolitan waste evacuation, street sweeping and public sanitation agencies, and northern Kano afforestation and shelterbelt tree-planting programmes.",
+  "Energy and Electricity":
+    "State hydroelectric independent power projects at Tiga and Challawa Gorge dams, rural electrification grid extension and transformers, and solar/generator metropolitan streetlighting.",
+  "Industrial and Economic Development":
+    "Industrial estate utility and access support across Sharada, Bompai, and Challawa, alongside state investment promotion and equity management agencies.",
+  "Social Welfare and Poverty Reduction":
+    "Rehabilitation centres for destitutes and persons with disabilities, youth reformatory facilities, welfare stipends, anti-street-begging rehabilitation, social marriage support, and custodial fine-settlement relief.",
+  "Religious and Community Institutions":
+    "State Pilgrims Welfare Board Hajj logistics and camp upgrades, statutory support to the Kano Emirate Council, community mosque and cemetery fencing works, and Islamiyya teacher support.",
 };
 
 export const SECTOR_TAXONOMY: SectorTaxonomyMeta[] = PROJECT_SECTORS.map(
@@ -112,7 +116,7 @@ export const LOCATION_TAXONOMY: LocationTaxonomyMeta[] = [
     category: "Statewide / Multi-LGA",
     parentJurisdiction: "Federal Republic of Nigeria",
     description:
-      "State-level historical events, legislation, and statewide institutions spanning Kano State as an administrative polity.",
+      "State-level historical events, public programmes, and statewide institutions spanning Kano State as an administrative polity.",
   },
   ...ALL_PROJECT_LOCATIONS.map((loc): LocationTaxonomyMeta => {
     if (KANO_LGA_SET.has(loc)) {
@@ -131,7 +135,7 @@ export const LOCATION_TAXONOMY: LocationTaxonomyMeta[] = [
         category: "Federal / National",
         parentJurisdiction: "Federal Republic of Nigeria",
         description:
-          "Federal executive, ministerial, legislative, and national constitutional records spanning Nigeria.",
+          "Federal executive, ministerial, parliamentary, and national constitutional records spanning Nigeria.",
       };
     }
     if (loc === "International") {

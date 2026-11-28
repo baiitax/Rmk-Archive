@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     "Concise public guidance on citing archival records, reusing openly licensed Wikimedia photographs, and respecting third-party newspaper copyrights.",
 };
 
-const LEGAL_SUBNAV = [
+const GOVERNANCE_SUBNAV = [
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms of Use", href: "/terms" },
   { label: "Accessibility", href: "/accessibility" },
@@ -23,11 +23,11 @@ export default function CopyrightPage() {
 
   return (
     <EditorialPageShell
-      eyebrow="Public Reuse & Scholarly Citation Guide (Page 48)"
+      eyebrow="Public Reuse & Scholarly Citation Guide"
       title="Copyright & Attribution"
       subtitle="Clear public-facing rules for citing records, crediting visual archive photography, and respecting external publisher rights."
       breadcrumbs={[{ label: "Copyright & Attribution" }]}
-      subNav={LEGAL_SUBNAV}
+      subNav={GOVERNANCE_SUBNAV}
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <section className="glass-panel rounded-sm p-6 space-y-2.5">

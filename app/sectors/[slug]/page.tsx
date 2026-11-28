@@ -40,8 +40,17 @@ export default async function SectorDetailPage({
   const detail = archiveRepository.getSectorDetail(slug);
   if (!detail) notFound();
 
-  const { meta, projects, events, documents, locations, eras, verificationCounts } =
-    detail;
+  const {
+    meta,
+    projects,
+    secondaryProjects,
+    events,
+    documents,
+    locations,
+    eras,
+    verificationCounts,
+    breakdown,
+  } = detail;
 
   return (
     <EditorialPageShell
@@ -64,11 +73,12 @@ export default async function SectorDetailPage({
       }
     >
       {/* Summary Strip */}
-      <section className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <section className="grid grid-cols-2 sm:grid-cols-5 gap-4">
         {[
-          { label: "Published Projects", value: projects.length },
-          { label: "Related Timeline Events", value: events.length },
-          { label: "Linked Documents", value: documents.length },
+          { label: "Primary Unique Records", value: projects.length },
+          { label: "First Admin (1999–2003)", value: breakdown.firstAdminCount },
+          { label: "Second Admin (2011–2015)", value: breakdown.secondAdminCount },
+          { label: "Secondary Associations", value: secondaryProjects.length },
           { label: "Represented Locations", value: locations.length },
         ].map((stat) => (
           <div key={stat.label} className="glass-panel rounded-sm p-4">
@@ -123,10 +133,17 @@ export default async function SectorDetailPage({
 
       {/* Sector Projects */}
       <section className="space-y-4">
-        <h2 className="font-serif text-2xl font-bold text-ink flex items-center gap-2">
-          <FolderKanban className="w-5 h-5 text-crimson-deep" aria-hidden="true" />
-          <span>Documented Projects ({projects.length})</span>
-        </h2>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="font-serif text-2xl font-bold text-ink flex items-center gap-2">
+            <FolderKanban className="w-5 h-5 text-crimson-deep" aria-hidden="true" />
+            <span>Primary Sector Records ({projects.length})</span>
+          </h2>
+          <p className="font-mono text-xs text-slate-archival">
+            {breakdown.individualProjectsCount} projects ·{" "}
+            {breakdown.programmesCount} programmes ·{" "}
+            {breakdown.policyActivitiesCount} policy &amp; institutional
+          </p>
+        </div>
 
         {projects.length === 0 ? (
           <div className="glass-panel rounded-sm p-6 space-y-3">
@@ -156,7 +173,15 @@ export default async function SectorDetailPage({
               >
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <CatalogIdBadge catalogId={prj.catalogId} />
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <CatalogIdBadge catalogId={prj.catalogId} />
+                      <span className="font-mono text-[10px] px-2 py-0.5 rounded-[2px] bg-parchment border border-stone-warm text-ink">
+                        {prj.recordType}
+                      </span>
+                      <span className="font-mono text-[10px] px-2 py-0.5 rounded-[2px] bg-brand-light border border-brand-primary/25 text-brand-deep">
+                        {prj.lifecycleStatus}
+                      </span>
+                    </div>
                     <VerificationBadge status={prj.verificationStatus} compact />
                   </div>
                   <h3 className="font-serif text-xl font-bold text-ink">
@@ -174,20 +199,62 @@ export default async function SectorDetailPage({
                     {prj.shortSummary}
                   </p>
                 </div>
-                <div className="pt-3 border-t border-stone-warm/60">
+                <div className="pt-3 border-t border-stone-warm/60 flex items-center justify-between gap-2">
                   <Link
                     href={`/legacy/${prj.id}`}
                     className="inline-flex items-center gap-1.5 text-xs font-medium text-crimson-deep hover:underline"
                   >
-                    <span>Open Project Dossier</span>
+                    <span>Open Project Detail</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </Link>
+                  {prj.completeness ? (
+                    <span className="font-mono text-[10px] text-slate-archival">
+                      {prj.completeness.status} ({prj.completeness.documentedCount}/9)
+                    </span>
+                  ) : null}
                 </div>
               </article>
             ))}
           </div>
         )}
       </section>
+
+      {/* Secondary Sector Associations — Explicitly Excluded from Primary Count */}
+      {secondaryProjects.length > 0 ? (
+        <section className="space-y-4 pt-4 border-t border-stone-warm/70">
+          <div className="space-y-1">
+            <h2 className="font-serif text-xl font-bold text-ink">
+              Secondary Sector Associations ({secondaryProjects.length})
+            </h2>
+            <p className="text-xs text-slate-archival">
+              These records are primarily classified under another sector and
+              are shown here strictly for cross-disciplinary reference — they
+              are not double-counted in the {projects.length} primary records
+              above.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {secondaryProjects.map((prj) => (
+              <Link
+                key={prj.id}
+                href={`/legacy/${prj.id}`}
+                className="archive-surface rounded-sm p-4 hover:border-crimson-deep transition-colors space-y-1.5"
+              >
+                <div className="flex items-center justify-between gap-2 font-mono text-[10px] text-slate-archival">
+                  <span>{prj.catalogId}</span>
+                  <span>Primary: {prj.sector}</span>
+                </div>
+                <p className="text-sm font-semibold text-crimson-deep leading-snug">
+                  {prj.title}
+                </p>
+                <p className="text-[11px] text-slate-archival">
+                  {prj.administration} · {prj.lga}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       {/* Related Timeline Events, Documents & Eras */}
       {(events.length > 0 || documents.length > 0 || eras.length > 0) ? (

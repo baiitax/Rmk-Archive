@@ -61,7 +61,7 @@ const FAQS = [
 export default function FaqPage() {
   return (
     <EditorialPageShell
-      eyebrow="Reader & Researcher Reference · Q&A (Page 44)"
+      eyebrow="Reader & Researcher Reference · Q&A"
       title="Frequently Asked Questions"
       subtitle="Clear answers on archive neutrality, verification tiers, pending records, financial attribution, corrections, copyright, and scholarly citation."
       breadcrumbs={[{ label: "FAQ" }]}

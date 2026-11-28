@@ -18,7 +18,7 @@ export default function AdminTranslationsPage() {
     <div className="space-y-6">
       <header className="pb-4 border-b border-stone-warm/70 space-y-1">
         <p className="font-mono text-[11px] uppercase tracking-widest text-crimson-deep font-semibold">
-          Admin Group F · Bilingual Coverage Audit (Page 92)
+          Admin Group F · Bilingual Coverage Audit
         </p>
         <h1 className="font-serif text-2xl sm:text-3xl font-bold text-ink flex items-center gap-2">
           <Languages className="w-6 h-6 text-crimson-deep" aria-hidden="true" />

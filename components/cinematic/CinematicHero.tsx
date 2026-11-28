@@ -107,7 +107,7 @@ export function CinematicHero({
               transition={{ duration: 0.52, delay: 0.16, ease: ARCHIVE_EASE }}
               className="text-base sm:text-lg text-white/85 max-w-2xl leading-relaxed"
             >
-              Documenting the journey, 247-record project register, public
+              Documenting the journey, 234 canonical projects and programmes, public
               programmes, legislative service, and primary historical evidence
               spanning decades of public service in Kano State and Nigeria.
             </motion.p>
@@ -151,8 +151,8 @@ export function CinematicHero({
                   aria-hidden="true"
                 />
                 <span>
-                  {verifiedRecordsCount} Verified / {totalRecordsCount} Core
-                  Records · 247 Master Register Rows
+                  {verifiedRecordsCount} Verified · {totalRecordsCount}{" "}
+                  Cataloged Archive Records
                 </span>
               </span>
               <span>Non-Partisan Public History</span>

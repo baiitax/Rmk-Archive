@@ -50,7 +50,7 @@ export default async function AdminProjectLifecyclePage({
 
       <header className="pb-4 border-b border-stone-warm/70 space-y-1">
         <p className="font-mono text-[11px] uppercase tracking-widest text-crimson-deep font-semibold">
-          Admin Group C · 7-Stage Lifecycle Audit ({prj.catalogId}) (Page 72)
+          Admin Group C · 7-Stage Lifecycle Audit ({prj.catalogId})
         </p>
         <h1 className="font-serif text-2xl sm:text-3xl font-bold text-ink">
           Lifecycle Manager: {prj.title}
