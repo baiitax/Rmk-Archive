@@ -378,6 +378,35 @@ mark.archive-highlight {
   animation: preloader-sweep 1.35s var(--ease-museum) infinite;
 }
 
+@keyframes preloader-halo {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+
+.animate-preloader-halo {
+  animation: preloader-halo 2.8s ease-in-out infinite;
+}
+
+@keyframes preloader-orbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-preloader-orbit {
+  animation: preloader-orbit 24s linear infinite;
+}
+
 @keyframes skeleton-shimmer {
   0% {
     background-position: 200% 0;
@@ -440,6 +469,8 @@ mark.archive-highlight {
 
   .hero-slow-zoom,
   .animate-preloader-sweep,
+  .animate-preloader-halo,
+  .animate-preloader-orbit,
   .skeleton-block {
     animation: none !important;
     transform: none !important;

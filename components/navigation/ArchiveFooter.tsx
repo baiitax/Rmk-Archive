@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { BrandWordmark } from "@/components/branding/BrandMark";
+import { BrandLockup } from "@/components/branding/BrandMark";
 
 export function ArchiveFooter() {
   const columns = [
@@ -60,11 +60,19 @@ export function ArchiveFooter() {
   return (
     <footer className="surface-burgundy-cinema border-t-2 border-brand-primary mt-auto">
       <div className="max-w-archive mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 space-y-12">
-        {/* Top Brand Statement */}
+        {/* Top Brand Statement with Official Full Logo Lockup */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-white/15">
-          <div className="space-y-3.5 max-w-2xl">
-            <Link href="/" className="group inline-block">
-              <BrandWordmark inverted={true} showDescriptor={true} />
+          <div className="space-y-4 max-w-2xl">
+            <Link
+              href="/"
+              className="group inline-block focus-visible:rounded-sm"
+              aria-label="The Kwankwaso Legacy — Digital Historical Archive Home"
+            >
+              <BrandLockup
+                size="md"
+                surface="dark"
+                className="transition-transform duration-200 group-hover:scale-[1.015]"
+              />
             </Link>
             <p className="text-sm text-white/80 leading-relaxed">
               A Digital Record of Public Service documenting 234 canonical
@@ -114,8 +122,35 @@ export function ArchiveFooter() {
           ))}
         </div>
 
+        {/* Institutional Attribution & Sponsorship Bar */}
+        <div className="rounded-sm border border-[#D4A44C]/30 bg-white/[0.04] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm">
+            <p className="flex items-center gap-2">
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#E9D19E] font-semibold">
+                Powered by:
+              </span>
+              <span className="font-semibold text-white">
+                Kwankwasiyya Twitter Forum
+              </span>
+            </p>
+            <span
+              aria-hidden="true"
+              className="hidden sm:inline-block h-3.5 w-px bg-white/20"
+            />
+            <p className="flex items-center gap-2">
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#E9D19E] font-semibold">
+                Sponsored by:
+              </span>
+              <span className="font-semibold text-white">Farouk Sufi</span>
+            </p>
+          </div>
+          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">
+            Community Archival Patronage
+          </span>
+        </div>
+
         {/* Bottom Governance & Edition Bar */}
-        <div className="pt-8 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-white/65">
+        <div className="pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-white/65">
           <span>
             The Kwankwaso Legacy — Digital Historical Archive · Kwankwasiyya
             Identity Edition

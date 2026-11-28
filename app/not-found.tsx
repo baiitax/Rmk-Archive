@@ -1,11 +1,15 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, FileSearch, Home, Search } from "lucide-react";
+import { BrandMark } from "@/components/branding/BrandMark";
 
 export default function NotFound() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-20 text-center space-y-6">
-      <FileSearch className="w-10 h-10 text-crimson-deep mx-auto" aria-hidden="true" />
+      <div className="flex items-center justify-center gap-3">
+        <BrandMark size="lg" />
+        <FileSearch className="w-9 h-9 text-crimson-deep" aria-hidden="true" />
+      </div>
       <div className="space-y-2">
         <p className="font-mono text-xs uppercase tracking-widest text-crimson-deep">
           HTTP 404 · Archival Record Not Found

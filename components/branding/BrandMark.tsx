@@ -1,76 +1,96 @@
+"use client";
+
 import React from "react";
+import { useArchiveTheme } from "@/lib/theme/context";
 
 interface BrandMarkProps {
-  size?: "sm" | "md" | "lg" | "xl";
+  size?: "sm" | "md" | "lg" | "xl" | "2xl";
   variant?: "primary" | "inverse" | "deep";
   className?: string;
 }
 
 const SIZE_MAP = {
-  sm: "w-8 h-8",
-  md: "w-10 h-10",
-  lg: "w-12 h-12",
-  xl: "w-16 h-16",
+  sm: "w-9 h-9",
+  md: "w-11 h-11",
+  lg: "w-14 h-14",
+  xl: "w-20 h-20",
+  "2xl": "w-28 h-28",
 };
 
 /**
- * Custom Kwankwasiyya-Inspired Archival Monogram Emblem
+ * Official Square Emblem — The Kwankwaso Legacy Digital Historical Archive
  *
- * Geometric heraldic crest combining the iconic Kano northern arch,
- * an architectural ledger pillar, and the signature Kwankwasiyya red silhouette.
- * Always maintains 1:1 aspect ratio with crisp SVG edges at every viewport size.
+ * Uses the transparent portrait medallion & open-book crest derived directly
+ * from the official horizontal logo artwork. Always preserves 1:1 aspect ratio.
  */
 export function BrandMark({
   size = "md",
-  variant = "primary",
   className = "",
 }: BrandMarkProps) {
-  const bgFill =
-    variant === "inverse"
-      ? "#FFFFFF"
-      : variant === "deep"
-      ? "#65091B"
-      : "#C8102E";
-  const strokeAccent =
-    variant === "inverse" ? "#C8102E" : "rgba(255, 255, 255, 0.28)";
-  const glyphFill = variant === "inverse" ? "#C8102E" : "#FFFFFF";
-  const barFill = variant === "inverse" ? "#8F0D25" : "#FCE9ED";
+  return (
+    <span
+      className={`inline-flex items-center justify-center shrink-0 select-none ${SIZE_MAP[size]} ${className}`}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/brand/kwankwaso-legacy-emblem.png"
+        alt=""
+        aria-hidden="true"
+        width={128}
+        height={128}
+        className="w-full h-full object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.28)]"
+      />
+    </span>
+  );
+}
+
+interface BrandLockupProps {
+  size?: "sm" | "md" | "lg" | "hero";
+  surface?: "light" | "dark" | "auto";
+  className?: string;
+  priority?: boolean;
+}
+
+const LOCKUP_SIZE_MAP = {
+  sm: "h-11 sm:h-12 w-auto",
+  md: "h-16 sm:h-20 w-auto",
+  lg: "h-24 sm:h-28 w-auto",
+  hero: "h-28 sm:h-36 md:h-40 w-auto",
+};
+
+/**
+ * Official Full Horizontal Logo Lockup — The Kwankwaso Legacy
+ *
+ * Renders the complete horizontal emblem + wordmark lockup. Automatically
+ * switches between the light-surface original lockup and the luminance-lifted
+ * dark-surface variant so "THE KWANKWASO LEGACY" retains crisp legibility on
+ * deep burgundy and dark-mode canvases.
+ */
+export function BrandLockup({
+  size = "md",
+  surface = "auto",
+  className = "",
+  priority = false,
+}: BrandLockupProps) {
+  const { theme } = useArchiveTheme();
+  const useDarkVariant =
+    surface === "dark" || (surface === "auto" && theme === "dark");
 
   return (
-    <svg
-      viewBox="0 0 48 48"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      className={`${SIZE_MAP[size]} shrink-0 select-none ${className}`}
-    >
-      {/* Crest Foundation */}
-      <rect x="1" y="1" width="46" height="46" rx="6" fill={bgFill} />
-      <rect
-        x="1.75"
-        y="1.75"
-        width="44.5"
-        height="44.5"
-        rx="5.25"
-        stroke={strokeAccent}
-        strokeWidth="1.25"
-      />
-      {/* Subtle Architectural Arch Top */}
-      <path
-        d="M11 16.5C14.8 11.8 19.2 10 24 10C28.8 10 33.2 11.8 37 16.5"
-        stroke={barFill}
-        strokeWidth="2"
-        strokeLinecap="round"
-        opacity="0.92"
-      />
-      {/* Signature Geometric 'K' Archival Pillar Monogram */}
-      <path
-        d="M15.5 16.5V34.5H19.4V27.1L28.8 34.5H34.2L23.5 25.6L33.5 16.5H28.3L19.4 24.4V16.5H15.5Z"
-        fill={glyphFill}
-      />
-      {/* Base Horizon Rule */}
-      <rect x="13" y="37.5" width="22" height="1.75" rx="0.875" fill={barFill} opacity="0.9" />
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={
+        useDarkVariant
+          ? "/brand/kwankwaso-legacy-logo-dark.png"
+          : "/brand/kwankwaso-legacy-logo.png"
+      }
+      alt="The Kwankwaso Legacy — Digital Historical Archive"
+      width={600}
+      height={306}
+      loading={priority ? "eager" : "lazy"}
+      decoding={priority ? "sync" : "async"}
+      className={`${LOCKUP_SIZE_MAP[size]} max-w-full object-contain select-none drop-shadow-[0_4px_14px_rgba(0,0,0,0.22)] ${className}`}
+    />
   );
 }
 
@@ -84,16 +104,16 @@ export function BrandWordmark({
   showDescriptor?: boolean;
 }) {
   return (
-    <span className="inline-flex items-center gap-3 min-w-0">
+    <span className="inline-flex items-center gap-2.5 sm:gap-3 min-w-0">
       <BrandMark
         size={compact ? "sm" : "md"}
-        variant={inverted ? "primary" : "primary"}
-        className="shadow-brand-sm transition-transform duration-200 group-hover:scale-[1.03]"
+        variant={inverted ? "inverse" : "primary"}
+        className="transition-transform duration-200 group-hover:scale-[1.04]"
       />
       <span className="min-w-0 leading-tight flex flex-col">
         <span
           className={`font-display font-bold tracking-[-0.01em] truncate transition-colors ${
-            compact ? "text-base sm:text-lg" : "text-lg sm:text-[1.18rem]"
+            compact ? "text-base sm:text-lg" : "text-[1.05rem] sm:text-[1.18rem]"
           } ${
             inverted
               ? "text-white group-hover:text-brand-light"

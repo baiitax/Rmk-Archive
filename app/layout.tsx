@@ -44,7 +44,15 @@ export const metadata: Metadata = {
     template: "%s | The Kwankwaso Legacy",
   },
   description:
-    "Documenting the journey, projects, programmes, legislation, and public contributions across decades of public service in Kano State and Nigeria.",
+    "Documenting the journey, projects, programmes, and public contributions across decades of public service in Kano State and Nigeria.",
+  icons: {
+    icon: [
+      { url: "/icon.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: [
+      { url: "/apple-icon.png", type: "image/png", sizes: "180x180" },
+    ],
+  },
   openGraph: {
     title: "The Kwankwaso Legacy — Digital Historical Archive",
     description:
@@ -52,6 +60,21 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_NG",
     siteName: "The Kwankwaso Legacy — Digital Historical Archive",
+    images: [
+      {
+        url: "/brand/kwankwaso-legacy-og.png",
+        width: 1200,
+        height: 630,
+        alt: "The Kwankwaso Legacy — Digital Historical Archive",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The Kwankwaso Legacy — Digital Historical Archive",
+    description:
+      "Documenting 234 canonical projects, programmes, and public activities across 19 sectors and all 44 Kano LGAs.",
+    images: ["/brand/kwankwaso-legacy-og.png"],
   },
   robots: {
     index: true,

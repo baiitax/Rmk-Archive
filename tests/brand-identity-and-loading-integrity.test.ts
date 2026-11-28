@@ -83,10 +83,23 @@ describe("Kwankwasiyya Brand Identity, Typography, Navigation & Global Loading (
       "components/loading/ArchiveSkeletons.tsx",
       "components/branding/BrandMark.tsx",
       "lib/theme/context.tsx",
+      "public/brand/kwankwaso-legacy-logo.png",
+      "public/brand/kwankwaso-legacy-logo-dark.png",
+      "public/brand/kwankwaso-legacy-emblem.png",
+      "public/brand/kwankwaso-legacy-og.png",
+      "app/icon.png",
+      "app/apple-icon.png",
     ];
     for (const rel of requiredLoadingAndErrorFiles) {
       expect(fs.existsSync(path.join(ROOT, rel))).toBe(true);
     }
+
+    const footer = read("components/navigation/ArchiveFooter.tsx");
+    expect(footer).toContain("BrandLockup");
+    expect(footer).toContain("Powered by:");
+    expect(footer).toContain("Kwankwasiyya Twitter Forum");
+    expect(footer).toContain("Sponsored by:");
+    expect(footer).toContain("Farouk Sufi");
   });
 
   it("contains zero undefined legacy utility classes (bg-cinema-obsidian, gold-antique) across app/ and components/", () => {

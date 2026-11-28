@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { AlertCircle, CheckCircle2, Eye, EyeOff, Lock, ShieldAlert } from "lucide-react";
+import { BrandMark } from "@/components/branding/BrandMark";
 
 type AuthMode = "login" | "forgot-password" | "reset-password";
 
@@ -82,10 +83,13 @@ export function AdminAuthTemplate({
   return (
     <div className="w-full max-w-md space-y-5">
       <div className="bg-gallery-white border border-stone-warm/80 rounded-sm p-6 sm:p-8 shadow-museum space-y-5">
-        <div className="space-y-2">
-          <span className="w-10 h-10 rounded-sm bg-crimson-deep text-gallery-white inline-flex items-center justify-center">
-            <Lock className="w-5 h-5" aria-hidden="true" />
-          </span>
+        <div className="space-y-2.5">
+          <div className="flex items-center gap-3">
+            <BrandMark size="lg" />
+            <span className="w-8 h-8 rounded-sm bg-crimson-deep text-gallery-white inline-flex items-center justify-center">
+              <Lock className="w-4 h-4" aria-hidden="true" />
+            </span>
+          </div>
           <h1 className="font-serif text-2xl font-bold text-ink">{cfg.title}</h1>
           <p className="text-xs sm:text-sm text-slate-archival leading-relaxed">
             {cfg.subtitle}
